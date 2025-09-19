@@ -1,0 +1,2 @@
+g++ -std=c++17 -O2 -o main.exe main.cpp initial_solution.cpp insertion.cpp solution.cpp tabu.cpp untils.cpp vrp_parser.cpp
+.\main.exe "C:\LabDrone\Taburoute VRP\Vrp-Set-CMT\CMT\CMT2.vrp"
