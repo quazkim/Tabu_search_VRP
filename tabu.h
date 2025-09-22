@@ -45,6 +45,9 @@ private:
     void apply_move_2opt_cross(Solution& solution, int route1, int i, int route2, int j);
     int select_move_index(const std::vector<double>& weights) const;
     void log_tabu_list(int current_iter) const;
+    void find_best_move_10(const Solution& current_solution, Solution& best_solution, double& best_delta, Move& best_move, bool&move_found, int iter);
+    void find_best_move_11(const Solution& current_solution, Solution& best_solution, double& best_delta, Move& best_move, bool& move_found, int iter);
+    void find_best_move_2opt_cross(const Solution& current_solution, Solution& best_solution, double& best_delta, Move& best_move, bool& move_found, int iter);
 };
 #endif // TABU_H
 
