@@ -1,3 +1,4 @@
+#include "config.h"
 #include <vector>
 #include <unordered_map>
 #include <unordered_set>
@@ -11,20 +12,23 @@
 #include "vrp_parser.h"
 #include "tabu.h"
 using namespace std;
-TabuSearch::TabuSearch(const VRPInstance &instance, int max_iters, int tabu_tenure, double alpha)
-    : vrp(instance), max_iterations(max_iters), tabu_tenure(tabu_tenure), alpha(alpha) {}
+TabuSearch::TabuSearch(const VRPInstance &instance, int max_iters, int tabu_tenure)
+    : vrp(instance), max_iterations(max_iters), tabu_tenure(tabu_tenure) {}
 
 Solution TabuSearch::run(const Solution &initial_solution)
 {
     Solution current_solution = initial_solution;
     Solution best_solution = initial_solution;
-    evaluate_solution(current_solution, vrp);
-    evaluate_solution(best_solution, vrp);
+    evaluate_solution(current_solution, vrp, alpha, beta);
+    evaluate_solution(best_solution, vrp, alpha, beta);
 
     int no_improvement = 0;
     const int max_no_improvement = 5000;
     const int num_moves = 3;
     const double delta1 = 0.5, delta2 = 0.3, delta3 = 0.2;
+    const double delta = 0.3; // tốc độ điều chỉnh
+    const double alpha_min = 0.1, alpha_max = 100.0;
+    const double beta_min = 0.1, beta_max = 100.0;
     std::vector<double> weights(num_moves, 1.0);
     std::vector<double> scores(num_moves, 0.0);
     std::vector<int> used_count(num_moves, 0);
@@ -65,7 +69,7 @@ Solution TabuSearch::run(const Solution &initial_solution)
             std::cout << "check move found" << std::endl;
             apply_move(current_solution, best_move, move_index);
             std::cout << "check apply move" << std::endl;
-            evaluate_solution(current_solution, vrp);
+            evaluate_solution(current_solution, vrp, alpha, beta);
             std::cout << "check evaluate solution" << std::endl;
             used_count[move_index]++;
             if (current_solution.total_cost < best_solution.total_cost)
@@ -130,6 +134,32 @@ Solution TabuSearch::run(const Solution &initial_solution)
             }
         }
         std::cout << "Iter " << iter << " | move_found: " << move_found << " | best_delta: " << best_delta << " | move index: " << move_index << std::endl;
+        if (is_feasible_solution(best_solution, vrp))
+        {
+
+            if (violate_capacity(best_solution, vrp))
+            {
+                alpha = std::min(alpha * (1 + delta), alpha_max);
+            }
+            else
+            {
+                alpha = std::max(alpha * (1 - delta), alpha_min);
+            }
+            if (violate_length(best_solution, vrp))
+            {
+                beta = std::min(beta * (1 + delta), beta_max);
+            }
+            else
+            {
+                beta = std::max(beta * (1 - delta), beta_min);
+            }
+        }
+        else
+        {
+            // Nếu nghiệm khả thi, giảm nhẹ alpha và beta
+            alpha = std::max(alpha * (1 - delta), alpha_min);
+            beta = std::max(beta * (1 - delta), beta_min);
+        }
     }
     return best_solution;
 }
@@ -185,14 +215,14 @@ void TabuSearch::apply_move_10(Solution &solution, const Move &move)
     }
 
     // 2. Chèn khách hàng vào vị trí tốt nhất trong route đích
-    insert_customer_best_position(to_route, move.customer_id, vrp, alpha);
+    insert_customer_best_position(to_route, move.customer_id, vrp, alpha, beta);
 
     // 3. Tối ưu hóa cục bộ hai tuyến liên quan
-    local_post_optimization(from_route, vrp, alpha);
-    local_post_optimization(to_route, vrp, alpha);
+    local_post_optimization(from_route, vrp, alpha, beta);
+    local_post_optimization(to_route, vrp, alpha, beta);
 
     // 4. Đánh giá lại toàn bộ solution
-    evaluate_solution(solution, vrp);
+    evaluate_solution(solution, vrp, beta, beta);
 }
 void TabuSearch::apply_move_11(Solution &solution, int route1, int idx1, int route2, int idx2)
 {
@@ -208,9 +238,9 @@ void TabuSearch::apply_move_11(Solution &solution, int route1, int idx1, int rou
         return;
 
     std::swap(r1[idx1], r2[idx2]);
-    local_post_optimization(solution.routes[route1], vrp, alpha);
-    local_post_optimization(solution.routes[route2], vrp, alpha);
-    evaluate_solution(solution, vrp);
+    local_post_optimization(solution.routes[route1], vrp, alpha, beta);
+    local_post_optimization(solution.routes[route2], vrp, alpha, beta);
+    evaluate_solution(solution, vrp, alpha, beta);
 }
 void TabuSearch::apply_move_2opt_cross(Solution &solution, int route1, int i, int route2, int j)
 {
@@ -236,7 +266,7 @@ void TabuSearch::apply_move_2opt_cross(Solution &solution, int route1, int i, in
     r2.insert(r2.end() - 1, tail1.begin(), tail1.end());
 
     // Đánh giá lại solution
-    evaluate_solution(solution, vrp);
+    evaluate_solution(solution, vrp, alpha, beta);
 }
 void TabuSearch::apply_move(Solution &solution, const Move &move, int move_index)
 {
@@ -303,9 +333,6 @@ void TabuSearch::find_best_move_10(const Solution &current_solution, Solution &b
                     Solution neighbor_solution = current_solution;
                     Move move(0, static_cast<int>(r1), static_cast<int>(r2), cust, -1, -1, static_cast<int>(j));
                     apply_move_10(neighbor_solution, move);
-                    if (!is_feasible_route(neighbor_solution.routes[r1].customer_ids, vrp) ||
-                        !is_feasible_route(neighbor_solution.routes[r2].customer_ids, vrp))
-                        continue;
                     double neighbor_cost = neighbor_solution.total_cost;
                     double delta = neighbor_cost - current_solution.total_cost;
                     if (is_tabu(move, iter) && neighbor_cost >= best_solution.total_cost)
@@ -336,9 +363,6 @@ void TabuSearch::find_best_move_11(const Solution &current_solution, Solution &b
                 {
                     Solution neighbor_solution = current_solution;
                     apply_move_11(neighbor_solution, r1, i, r2, j);
-                    if (!is_feasible_route(neighbor_solution.routes[r1].customer_ids, vrp) ||
-                        !is_feasible_route(neighbor_solution.routes[r2].customer_ids, vrp))
-                        continue;
                     double neighbor_cost = neighbor_solution.total_cost;
                     double delta = neighbor_cost - current_solution.total_cost;
                     Move move(1, static_cast<int>(r1), static_cast<int>(r2),
@@ -373,9 +397,6 @@ void TabuSearch::find_best_move_2opt_cross(const Solution &current_solution, Sol
                 {
                     Solution neighbor_solution = current_solution;
                     apply_move_2opt_cross(neighbor_solution, r1, i, r2, j);
-                    if (!is_feasible_route(neighbor_solution.routes[r1].customer_ids, vrp) ||
-                        !is_feasible_route(neighbor_solution.routes[r2].customer_ids, vrp))
-                        continue;
                     double neighbor_cost = neighbor_solution.total_cost;
                     double delta = neighbor_cost - current_solution.total_cost;
                     Move move(2, static_cast<int>(r1), static_cast<int>(r2), -1, -1, static_cast<int>(i), static_cast<int>(j));

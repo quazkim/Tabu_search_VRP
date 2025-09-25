@@ -1,5 +1,6 @@
 #ifndef TABU_H
 #define TABU_H
+#include "config.h"
 
 #include <unordered_map>
 #include <string>
@@ -23,7 +24,7 @@ private:
     const VRPInstance& vrp;
     int max_iterations;
     int tabu_tenure;
-    double alpha;
+    
     
    
     std::unordered_map<std::string, int> tabu_list;
@@ -32,7 +33,7 @@ private:
     std::unordered_set<int> recently_moved_customers;
 
 public:
-   TabuSearch(const VRPInstance& instance, int max_iters, int tenure, double alpha);
+   TabuSearch(const VRPInstance& instance, int max_iters, int tenure);
     Solution run(const Solution& initial_solution);
     
 private:
