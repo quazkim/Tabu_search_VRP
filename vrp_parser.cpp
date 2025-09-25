@@ -1,4 +1,5 @@
 // vrp_parser.cpp
+#include "config.h"
 #include "vrp_parser.h"
 #include <string>
 #include <vector>
@@ -36,6 +37,10 @@ bool read_vrp_file(const std::string& filename, VRPInstance& vrp) {
     std::string line;
     enum Section { NONE, NODE_COORDS, DEMAND, DEPOT } section = NONE;
     while (std::getline(fin, line)) {
+        // Xóa khoảng trắng đầu/cuối dòng
+        line.erase(0, line.find_first_not_of(" \t\r\n"));
+        line.erase(line.find_last_not_of(" \t\r\n") + 1);
+
         if (line.find("DIMENSION") != std::string::npos) {
             std::istringstream iss(line);
             std::string tmp;
@@ -47,21 +52,25 @@ bool read_vrp_file(const std::string& filename, VRPInstance& vrp) {
         } else if (line.find("DISTANCE") != std::string::npos) {
             std::istringstream iss(line);
             std::string tmp;
-            iss >> tmp >> vrp.distance;
+            iss >> tmp >> tmp >> vrp.distance;
         } else if (line.find("SERVICE_TIME") != std::string::npos) {
             std::istringstream iss(line);
             std::string tmp;
-            iss >> tmp >> vrp.service_time;
+            iss >> tmp >> tmp >> vrp.service_time;
         } else if (line.find("NODE_COORD_SECTION") != std::string::npos) {
             section = NODE_COORDS;
         } else if (line.find("DEMAND_SECTION") != std::string::npos) {
-            
             section = DEMAND;
         } else if (line.find("DEPOT_SECTION") != std::string::npos) {
             section = DEPOT;
+        } else if (vrp.distance == 0) {
+            vrp.distance = std::numeric_limits<int>::max();
+        } else if (vrp.capacity == 0) {
+            vrp.capacity = std::numeric_limits<int>::max();
         } else if (line.find("EOF") != std::string::npos) {
             break;
-        } else {
+        }
+         else {
             std::istringstream iss(line);
             if (section == NODE_COORDS) {
                 Customer cust;
@@ -118,4 +127,16 @@ bool read_vehicle_count(const std::string& instance_name, VRPInstance& vrp) {
 
     std::cerr << "Instance name not found in vehicle count file: " << instance_name << std::endl;
     return false;
+}
+void print_vrp_info(const VRPInstance& vrp) {
+
+    std::cout << "Số lượng điểm (DIMENSION): " << vrp.dimension << std::endl;
+    std::cout << "Tải trọng xe (CAPACITY): " << vrp.capacity << std::endl;
+    std::cout << "Giới hạn quãng đường (DISTANCE): " << vrp.distance << std::endl;
+    std::cout << "Thời gian phục vụ (SERVICE_TIME): " << vrp.service_time << std::endl;
+    std::cout << "Số xe (vehicle_number): " << vrp.vehicle_number << std::endl;
+    std::cout << "Danh sách tọa độ các điểm:" << std::endl;
+    for (size_t i = 0; i < vrp.customers.size(); ++i) {
+        std::cout << "  " << i << ": (" << vrp.customers[i].x << ", " << vrp.customers[i].y << "), Demand: " << vrp.customers[i].demand << std::endl;
+    }
 }

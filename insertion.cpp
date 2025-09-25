@@ -1,4 +1,5 @@
 // insertion.cpp
+#include "config.h"
 #include <vector>
 #include <limits>
 #include <algorithm>
@@ -11,7 +12,7 @@
 
 
 // GENI-like insertion: insert customer into best position in given route
-void insert_customer_best_position(Route& route, int customer_id, const VRPInstance& vrp, double alpha) {
+void insert_customer_best_position(Route& route, int customer_id, const VRPInstance& vrp, double alpha, double beta) {
     double best_cost = std::numeric_limits<double>::max();
     size_t best_pos = 0;
 
@@ -22,7 +23,7 @@ void insert_customer_best_position(Route& route, int customer_id, const VRPInsta
 
         Route test;
         test.customer_ids = temp;
-        double cost = evaluate_route_with_penalty(test, vrp, alpha); // truyền test
+        double cost = evaluate_route_with_penalty(test, vrp, alpha, beta); // truyền test
 
         if (cost < best_cost) {
             best_cost = cost;
@@ -32,11 +33,11 @@ void insert_customer_best_position(Route& route, int customer_id, const VRPInsta
 
     // Insert at best position
     route.customer_ids.insert(route.customer_ids.begin() + best_pos, customer_id);
-    evaluate_route_with_penalty(route, vrp, alpha); // truyền route sau khi đã chèn
+    evaluate_route_with_penalty(route, vrp, alpha, beta); // truyền route sau khi đã chèn
 }
 
 // US-like local post-optimization: remove and reinsert each customer
-void local_post_optimization(Route& route, const VRPInstance& vrp, double alpha) {
+void local_post_optimization(Route& route, const VRPInstance& vrp, double alpha, double beta) {
     bool improved = true;
     while (improved) {
         improved = false;
@@ -54,7 +55,7 @@ void local_post_optimization(Route& route, const VRPInstance& vrp, double alpha)
 
                 Route test;
                 test.customer_ids = trial;
-                double cost = evaluate_route_with_penalty(test,  vrp,  alpha);
+                double cost = evaluate_route_with_penalty(test,  vrp,  alpha, beta);
                 if (cost < best_cost) {
                     best_cost = cost;
                     best_pos = j;
@@ -64,7 +65,7 @@ void local_post_optimization(Route& route, const VRPInstance& vrp, double alpha)
             if (best_cost < route.total_cost) {
                 route.customer_ids.erase(route.customer_ids.begin() + i);
                 route.customer_ids.insert(route.customer_ids.begin() + best_pos, cust);
-                evaluate_route_with_penalty(route,  vrp,  alpha);
+                evaluate_route_with_penalty(route,  vrp,  alpha, beta);
                 improved = true;
             }
         }

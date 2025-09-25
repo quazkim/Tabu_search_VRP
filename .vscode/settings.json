@@ -54,6 +54,8 @@
         "typeinfo": "cpp",
         "variant": "cpp",
         "chrono": "cpp",
-        "ratio": "cpp"
+        "ratio": "cpp",
+        "cstdarg": "cpp",
+        "cinttypes": "cpp"
     }
 }

@@ -1,4 +1,5 @@
 // utils.cpp
+#include "config.h"
 #include <cmath>
 #include <iostream> 
 #include <vector>
@@ -46,4 +47,32 @@ double calculate_route_length(const std::vector<int>& customer_ids, const VRPIns
     // Cộng thêm service time cho mỗi khách hàng (không tính depot)
     total += customer_ids.size() * vrp.service_time;
     return total;
+}
+// Kiểm tra một solution có hợp lệ hay không
+bool is_feasible_solution(const Solution& sol, const VRPInstance& vrp) {
+    for (const auto& route : sol.routes) {
+        if (!is_feasible_route(route.customer_ids, vrp)) {
+            return true; // Có route vi phạm
+        }
+    }
+    return false; // Tất cả các route đều hợp lệ
+}
+
+// Kiểm tra một solution có vi phạm tải trọng không
+bool violate_capacity(const Solution& sol, const VRPInstance& vrp) {
+    for (const auto& route : sol.routes) {
+        int total_demand = calculate_total_demand(route.customer_ids, vrp);
+        if (total_demand > vrp.capacity) return true;
+    }
+    return false;
+}
+
+// Kiểm tra một solution có vi phạm chiều dài tuyến không
+bool violate_length(const Solution& sol, const VRPInstance& vrp) {
+    if (vrp.distance == 0) return false; // Không giới hạn chiều dài
+    for (const auto& route : sol.routes) {
+        double route_length = calculate_route_length(route.customer_ids, vrp);
+        if (route_length > vrp.distance) return true;
+    }
+    return false;
 }

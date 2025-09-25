@@ -13,3 +13,9 @@ bool is_feasible_route(const std::vector<int>& customer_ids, const VRPInstance& 
 
 // Tính tổng độ dài của một tuyến (bắt đầu và kết thúc tại depot 0)
 double calculate_route_length(const std::vector<int>& customer_ids, const VRPInstance& vrp);
+// Kiểm tra một solution có hợp lệ hay không
+bool is_feasible_solution(const Solution& sol, const VRPInstance& vrp);
+//Kiểm tra một solution có vi phạm tải trọng hay không 
+bool violate_capacity(const Solution& sol, const VRPInstance& vrp);
+//Kiểm tra một solution có vi phạm distance hay không 
+bool violate_length(const Solution& sol, const VRPInstance& vrp);

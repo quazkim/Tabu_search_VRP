@@ -1,4 +1,5 @@
 // solution.cpp
+#include "config.h"
 #include <vector>
 #include <iostream>
 #include <iomanip>
@@ -20,37 +21,35 @@ struct Solution {
 };*/
 
 // Evaluate a route: compute demand and cost
-double evaluate_route_with_penalty(Route& route, const VRPInstance& vrp, double alpha) {
+double evaluate_route_with_penalty(Route& route, const VRPInstance& vrp, double alpha, double beta) {
     if (route.customer_ids.empty()) return 0.0;
-
     int total_demand = 0;
     double total_length = 0.0;
     int prev = 0;
-
     for (int cid : route.customer_ids) {
         total_demand += vrp.customers[cid].demand;
         total_length += vrp.distance_matrix[prev][cid];
         prev = cid;
     }
     total_length += vrp.distance_matrix[prev][0]; // về depot
-
     route.total_demand = total_demand;
     route.total_cost = total_length;
-
     double penalty = 0.0;
     if (total_demand > vrp.capacity) {
-        penalty = alpha * (total_demand - vrp.capacity);
+        penalty += alpha * (total_demand - vrp.capacity);
     }
-
+    if(total_length > vrp.distance){
+        penalty += beta * (total_length - vrp.distance);
+    }
     return total_length + penalty;
 }
 
 
 // Evaluate the whole solution
-double evaluate_solution(Solution& sol, const VRPInstance& vrp) {
+double evaluate_solution(Solution& sol, const VRPInstance& vrp, double anpha, double beta) {
     sol.total_cost = 0.0;
     for (auto& route : sol.routes) {
-        sol.total_cost += evaluate_route_with_penalty(route, vrp,0.1);
+        sol.total_cost += evaluate_route_with_penalty(route, vrp, anpha, beta);
     }
     return sol.total_cost;
 }
@@ -69,7 +68,7 @@ void print_solution(const Solution& sol) {
 }
 
 // Export solution to a .sol file
-void write_solution_to_file(const Solution& sol, const std::string& filename, const std::string& vrp_name) {
+void write_solution_to_file(const Solution& sol, const std::string& filename, const std::string& vrp_name, double time) {
     std::ofstream fout(filename);
     if (!fout) {
         std::cerr << "Error writing to file: " << filename << std::endl;
@@ -86,5 +85,6 @@ void write_solution_to_file(const Solution& sol, const std::string& filename, co
         fout << "\n";
     }
     fout << "Cost: " << sol.total_cost << "\n";
+    fout << "Time: " << time << "\n";
     fout.close();
 }

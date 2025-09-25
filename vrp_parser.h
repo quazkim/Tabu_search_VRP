@@ -24,3 +24,4 @@ void compute_distance_matrix(VRPInstance& vrp);
 bool read_vrp_file(const std::string& filename, VRPInstance& vrp);
 bool read_vehicle_count(const std::string& instance_name, VRPInstance& vrp);
 std::string get_instance_name_from_path(const std::string& filepath);
+void print_vrp_info(const VRPInstance& vrp);

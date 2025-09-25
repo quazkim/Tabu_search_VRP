@@ -17,7 +17,7 @@ struct Solution {
 };
 
 // Function declarations
-double evaluate_route_with_penalty(Route& route, const VRPInstance& vrp, double alpha);
-double evaluate_solution(Solution& sol, const VRPInstance& vrp);
+double evaluate_route_with_penalty(Route& route, const VRPInstance& vrp, double alpha, double beta);
+double evaluate_solution(Solution& sol, const VRPInstance& vrp, double anpha, double beta);
 void print_solution(const Solution& sol);
-void write_solution_to_file(const Solution& sol, const std::string& filename, const std::string& vrp_name);
+void write_solution_to_file(const Solution& sol, const std::string& filename, const std::string& vrp_name, double time);
