@@ -49,6 +49,9 @@ private:
     void find_best_move_10(const Solution& current_solution, Solution& best_solution, double& best_delta, Move& best_move, bool&move_found, int iter);
     void find_best_move_11(const Solution& current_solution, Solution& best_solution, double& best_delta, Move& best_move, bool& move_found, int iter);
     void find_best_move_2opt_cross(const Solution& current_solution, Solution& best_solution, double& best_delta, Move& best_move, bool& move_found, int iter);
+    double apply_move_10_with_delta(Solution &solution, const Move &move,bool commit);
+    double apply_move_11_with_delta(Solution &solution, const Move &move, bool commit);
+    double apply_move_2opt_cross_with_delta(Solution &solution, const Move &move, bool commit);
 };
 #endif // TABU_H
 
