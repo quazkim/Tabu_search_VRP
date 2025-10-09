@@ -12,37 +12,46 @@
 #include "vrp_parser.h"
 #include "tabu.h"
 using namespace std;
-TabuSearch::TabuSearch(const VRPInstance &instance, int max_iters, int tabu_tenure)
-    : vrp(instance), max_iterations(max_iters), tabu_tenure(tabu_tenure) {}
+TabuSearch::TabuSearch(const VRPInstance &instance, int max_iters)
+    : vrp(instance), max_iterations(max_iters), tabu_tenure(tabu_tenure) {
+       int n = (int)vrp.customers.size() - 1; // loại depot nếu có
+    double k = 0.1;  // ví dụ 10% số khách
+    int r = 10;      // biên độ random thêm
+    
+    tabu_tenure = (int)(k * n) + (rand() % (r + 1));  
+    }
 
 Solution TabuSearch::run(const Solution &initial_solution)
 {
     Solution current_solution = initial_solution;
-    Solution best_solution = initial_solution;           // có thể vi phạm
-    Solution best_feasible_solution = initial_solution;  // chỉ lưu nghiệm hợp lệ
+    Solution best_solution = initial_solution;          // có thể vi phạm
+    Solution best_feasible_solution = initial_solution; // chỉ lưu nghiệm hợp lệ
 
     evaluate_solution(current_solution, vrp, alpha, beta);
     evaluate_solution(best_solution, vrp, alpha, beta);
 
-    if (is_feasible_solution(best_solution, vrp)) {
+    if (is_feasible_solution(best_solution, vrp))
+    {
         best_feasible_solution = best_solution;
-    } else {
+    }
+    else
+    {
         best_feasible_solution.total_cost = std::numeric_limits<double>::infinity();
     }
 
     int no_improvement = 0;
-    const int max_no_improvement = 60000;
+    const int max_no_improvement = 30000;
     const int num_moves = 3;
     const double delta1 = 0.5, delta2 = 0.3, delta3 = 0.2;
-    const double delta = 0.3; // tốc độ điều chỉnh
+    const double delta = 0.5; // tốc độ điều chỉnh
     const double alpha_min = 0.1, alpha_max = 100.0;
     const double beta_min = 0.1, beta_max = 100.0;
     std::vector<double> weights(num_moves, 1.0);
     std::vector<double> scores(num_moves, 0.0);
     std::vector<int> used_count(num_moves, 0);
     int segment_length = 200;
-
-    for (int iter = 0; iter < max_iterations; ++iter)
+    int iter;
+    for ( iter = 0; iter < max_iterations; ++iter)
     {
         Move best_move(0, -1, -1, -1, -1, -1, -1);
         double best_delta = std::numeric_limits<double>::max();
@@ -56,14 +65,27 @@ Solution TabuSearch::run(const Solution &initial_solution)
             find_best_move_11(current_solution, best_solution, best_delta, best_move, move_found, iter);
         else if (move_index == 2)
             find_best_move_2opt_cross(current_solution, best_solution, best_delta, best_move, move_found, iter);
-
-        double previous_cost = current_solution.total_cost;
-
         if (move_found)
         {
+            double previous_cost = current_solution.total_cost; // lưu chi phí trước move
             apply_move(current_solution, best_move, move_index);
             evaluate_solution(current_solution, vrp, alpha, beta);
-            used_count[move_index]++;
+
+            // Cập nhật điểm cho adaptive weight
+            if (current_solution.total_cost < best_solution.total_cost)
+            {
+                scores[move_index] += delta1; // move tạo ra best solution mới
+            }
+            else if (current_solution.total_cost < previous_cost)
+            {
+                scores[move_index] += delta2; // move cải thiện current solution nhưng không phải best
+            }
+            else
+            {
+                scores[move_index] += delta3; // move tệ hơn current solution nhưng vẫn chấp nhận
+            }
+
+            used_count[move_index]++; // số lần dùng move
 
             if (current_solution.total_cost < best_solution.total_cost)
             {
@@ -75,7 +97,7 @@ Solution TabuSearch::run(const Solution &initial_solution)
                 no_improvement++;
             }
 
-            // 🔹 Update best_feasible nếu nghiệm hợp lệ và tốt hơn
+            //  Update best_feasible nếu nghiệm hợp lệ và tốt hơn
             if (is_feasible_solution(current_solution, vrp) &&
                 current_solution.total_cost < best_feasible_solution.total_cost)
             {
@@ -83,14 +105,15 @@ Solution TabuSearch::run(const Solution &initial_solution)
             }
 
             add_tabu(best_move, iter);
-            recently_moved_customers.insert(best_move.customer_id);
         }
         else
         {
             no_improvement++;
         }
 
-        if (no_improvement >= max_no_improvement) break;
+        if (no_improvement >= max_no_improvement&&
+            best_feasible_solution.total_cost < std::numeric_limits<double>::infinity())
+            break;
 
         // Cập nhật weights sau mỗi segment
         if ((iter + 1) % segment_length == 0)
@@ -105,7 +128,7 @@ Solution TabuSearch::run(const Solution &initial_solution)
             }
         }
 
-        // Điều chỉnh alpha, beta 
+        // Điều chỉnh alpha, beta
         if (is_feasible_solution(best_solution, vrp))
         {
             if (violate_capacity(best_solution, vrp))
@@ -124,14 +147,11 @@ Solution TabuSearch::run(const Solution &initial_solution)
             beta = std::max(beta * (1 - delta), beta_min);
         }
     }
+    last_iter = iter;   // lưu số vòng lặp dừng
 
-    // 🔹 Trả về nghiệm hợp lệ tốt nhất nếu có, ngược lại fallback về best_solution
-    if (best_feasible_solution.total_cost < std::numeric_limits<double>::infinity())
-        return best_feasible_solution;
-    else
-        return best_solution;
+     return best_feasible_solution;
+    
 }
-
 
 std::string TabuSearch::move_key(const Move &move) const
 {
@@ -155,7 +175,6 @@ void TabuSearch::add_tabu(const Move &move, int current_iter)
 {
     std::string key = move_key(move);
     tabu_list[key] = current_iter + tabu_tenure;
-    recently_moved_customers.insert(move.customer_id);
 }
 
 bool TabuSearch::is_tabu(const Move &move, int current_iter) const
@@ -172,17 +191,21 @@ bool TabuSearch::is_tabu(const Move &move, int current_iter) const
     }
 }
 
-
-void TabuSearch::apply_move(Solution &solution, const Move &move, int move_index) {
-    if (move_index == 0) {
-        apply_move_10_with_delta(solution, move, true);  // commit thật
-    } else if (move_index == 1) {
+void TabuSearch::apply_move(Solution &solution, const Move &move, int move_index)
+{
+    if (move_index == 0)
+    {
+        apply_move_10_with_delta(solution, move, true); // commit thật
+    }
+    else if (move_index == 1)
+    {
         apply_move_11_with_delta(solution, move, true);
-    } else if (move_index == 2) {
+    }
+    else if (move_index == 2)
+    {
         apply_move_2opt_cross_with_delta(solution, move, true);
     }
 }
-
 
 int TabuSearch::select_move_index(const std::vector<double> &weights) const
 {
@@ -220,21 +243,22 @@ void TabuSearch::find_best_move_10(const Solution &current_solution,
     best_delta = std::numeric_limits<double>::max();
     move_found = false;
 
-    for (size_t r1 = 0; r1 < current_solution.routes.size(); ++r1) {
-        for (size_t i = 1; i < current_solution.routes[r1].customer_ids.size() - 1; ++i) {
+    for (size_t r1 = 0; r1 < current_solution.routes.size(); ++r1)
+    {
+        for (size_t i = 1; i < current_solution.routes[r1].customer_ids.size() - 1; ++i)
+        {
             int cust = current_solution.routes[r1].customer_ids[i];
-            if (recently_moved_customers.count(cust)) continue;
-
-            for (size_t r2 = 0; r2 < current_solution.routes.size(); ++r2) {
-                if (r1 == r2) continue;
+            for (size_t r2 = 0; r2 < current_solution.routes.size(); ++r2)
+            {
+                if (r1 == r2)
+                    continue;
 
                 Move move(0, (int)r1, (int)r2, cust, -1, -1, -1);
 
                 double new_total = apply_move_10_with_delta(
-                    const_cast<Solution&>(current_solution),
+                    const_cast<Solution &>(current_solution),
                     move,
-                    false
-                );
+                    false);
 
                 if (!USE_PENALTY && new_total >= 1e9)
                     continue;
@@ -244,7 +268,8 @@ void TabuSearch::find_best_move_10(const Solution &current_solution,
                 if (is_tabu(move, iter) && new_total >= best_solution.total_cost)
                     continue;
 
-                if (delta < best_delta) {
+                if (delta < best_delta)
+                {
                     best_delta = delta;
                     best_move = move;
                     move_found = true;
@@ -253,7 +278,6 @@ void TabuSearch::find_best_move_10(const Solution &current_solution,
         }
     }
 }
-
 
 void TabuSearch::find_best_move_11(const Solution &current_solution,
                                    Solution &best_solution,
@@ -278,15 +302,13 @@ void TabuSearch::find_best_move_11(const Solution &current_solution,
                         static_cast<int>(r1), static_cast<int>(r2),
                         current_solution.routes[r1].customer_ids[i],
                         current_solution.routes[r2].customer_ids[j],
-                        static_cast<int>(i), static_cast<int>(j)
-                    );
+                        static_cast<int>(i), static_cast<int>(j));
 
-                    // 🔹 Dùng with_delta để thử move, không commit
+                    // Dùng with_delta để thử move, không commit
                     double new_total = apply_move_11_with_delta(
-                        const_cast<Solution&>(current_solution),
+                        const_cast<Solution &>(current_solution),
                         move,
-                        false
-                    );
+                        false);
 
                     // Nếu No Penalty và nghiệm không hợp lệ → bỏ qua
                     if (!USE_PENALTY && new_total >= 1e9)
@@ -300,7 +322,7 @@ void TabuSearch::find_best_move_11(const Solution &current_solution,
                     if (delta < best_delta)
                     {
                         best_delta = delta;
-                        best_move  = move;
+                        best_move = move;
                         move_found = true;
                     }
                 }
@@ -308,9 +330,6 @@ void TabuSearch::find_best_move_11(const Solution &current_solution,
         }
     }
 }
-
-
-
 
 void TabuSearch::find_best_move_2opt_cross(const Solution &current_solution,
                                            Solution &best_solution,
@@ -334,15 +353,13 @@ void TabuSearch::find_best_move_2opt_cross(const Solution &current_solution,
                         2,
                         static_cast<int>(r1), static_cast<int>(r2),
                         -1, -1,
-                        static_cast<int>(i), static_cast<int>(j)
-                    );
+                        static_cast<int>(i), static_cast<int>(j));
 
                     // Thử move bằng delta evaluation (không commit)
                     double new_total = apply_move_2opt_cross_with_delta(
-                        const_cast<Solution&>(current_solution),
+                        const_cast<Solution &>(current_solution),
                         move,
-                        false
-                    );
+                        false);
 
                     // Nếu chạy chế độ hard (no penalty) và nghiệm vi phạm → bỏ qua
                     if (!USE_PENALTY && new_total >= 1e9)
@@ -356,7 +373,7 @@ void TabuSearch::find_best_move_2opt_cross(const Solution &current_solution,
                     if (delta < best_delta)
                     {
                         best_delta = delta;
-                        best_move  = move;
+                        best_move = move;
                         move_found = true;
                     }
                 }
@@ -365,19 +382,19 @@ void TabuSearch::find_best_move_2opt_cross(const Solution &current_solution,
     }
 }
 
-
 // Hàm thử move 1-0 (relocate) với delta evaluation
 double TabuSearch::apply_move_10_with_delta(Solution &solution,
                                             const Move &move,
-                                            bool commit) {
+                                            bool commit)
+{
     auto &from_route = solution.routes[move.from_route];
-    auto &to_route   = solution.routes[move.to_route];
+    auto &to_route = solution.routes[move.to_route];
 
     double old_cost = from_route.total_cost + to_route.total_cost;
 
     // Copy tạm
     Route temp_from = from_route;
-    Route temp_to   = to_route;
+    Route temp_to = to_route;
 
     // Xóa khách hàng khỏi route nguồn
     auto it = std::find(temp_from.customer_ids.begin(),
@@ -386,40 +403,44 @@ double TabuSearch::apply_move_10_with_delta(Solution &solution,
     if (it != temp_from.customer_ids.end())
         temp_from.customer_ids.erase(it);
 
-    // 🔹 Chèn vào vị trí tốt nhất trong route đích
+    // Chèn vào vị trí tốt nhất trong route đích
     insert_customer_best_position(temp_to, move.customer_id, vrp, alpha, beta);
 
     // Tính lại chi phí
     double new_cost_from = evaluate_route_with_penalty(temp_from, vrp, alpha, beta);
-    double new_cost_to   = evaluate_route_with_penalty(temp_to,   vrp, alpha, beta);
+    double new_cost_to = evaluate_route_with_penalty(temp_to, vrp, alpha, beta);
 
     double new_total = solution.total_cost - old_cost + new_cost_from + new_cost_to;
 
-   if (commit) {
-    from_route = temp_from;
-    to_route   = temp_to;
+    if (commit)
+    {
+        from_route = temp_from;
+        to_route = temp_to;
 
-    // 🔹 Tối ưu cục bộ từng route
-    local_post_optimization(from_route, vrp, alpha, beta);
-    local_post_optimization(to_route, vrp, alpha, beta);
+        //  Tối ưu cục bộ từng route
+        local_post_optimization(from_route, vrp, alpha, beta);
+        local_post_optimization(to_route, vrp, alpha, beta);
 
-    // 🔹 Cập nhật lại chi phí chính xác sau tối ưu
-    from_route.total_cost = evaluate_route_with_penalty(from_route, vrp, alpha, beta);
-    to_route.total_cost   = evaluate_route_with_penalty(to_route, vrp, alpha, beta);
-    solution.total_cost   = solution.total_cost - old_cost + from_route.total_cost + to_route.total_cost;
+        //  Cập nhật lại chi phí chính xác sau tối ưu
+        from_route.total_cost = evaluate_route_with_penalty(from_route, vrp, alpha, beta);
+        to_route.total_cost = evaluate_route_with_penalty(to_route, vrp, alpha, beta);
+        solution.total_cost = solution.total_cost - old_cost + from_route.total_cost + to_route.total_cost;
     }
     return new_total;
 }
 
 double TabuSearch::apply_move_11_with_delta(Solution &solution,
                                             const Move &move,
-                                            bool commit) {
+                                            bool commit)
+{
     auto &r1 = solution.routes[move.from_route];
     auto &r2 = solution.routes[move.to_route];
 
     // Kiểm tra chỉ số hợp lệ (không swap depot)
-    if (move.i < 1 || move.i >= (int)r1.customer_ids.size() - 1) return solution.total_cost;
-    if (move.j < 1 || move.j >= (int)r2.customer_ids.size() - 1) return solution.total_cost;
+    if (move.i < 1 || move.i >= (int)r1.customer_ids.size() - 1)
+        return solution.total_cost;
+    if (move.j < 1 || move.j >= (int)r2.customer_ids.size() - 1)
+        return solution.total_cost;
 
     double old_cost = r1.total_cost + r2.total_cost;
 
@@ -431,7 +452,8 @@ double TabuSearch::apply_move_11_with_delta(Solution &solution,
     std::swap(temp_r1.customer_ids[move.i], temp_r2.customer_ids[move.j]);
 
     // Nếu commit thì tối ưu cục bộ 2 route
-    if (commit) {
+    if (commit)
+    {
         local_post_optimization(temp_r1, vrp, alpha, beta);
         local_post_optimization(temp_r2, vrp, alpha, beta);
     }
@@ -443,7 +465,8 @@ double TabuSearch::apply_move_11_with_delta(Solution &solution,
     double new_total = solution.total_cost - old_cost + new_cost_r1 + new_cost_r2;
 
     // Nếu commit thì cập nhật solution
-    if (commit) {
+    if (commit)
+    {
         r1 = temp_r1;
         r2 = temp_r2;
         r1.total_cost = new_cost_r1;
@@ -454,16 +477,18 @@ double TabuSearch::apply_move_11_with_delta(Solution &solution,
     return new_total;
 }
 
-
 double TabuSearch::apply_move_2opt_cross_with_delta(Solution &solution,
                                                     const Move &move,
-                                                    bool commit) {
+                                                    bool commit)
+{
     auto &r1 = solution.routes[move.from_route];
     auto &r2 = solution.routes[move.to_route];
 
     // Không cắt depot
-    if (move.i <= 0 || move.i >= (int)r1.customer_ids.size() - 1) return solution.total_cost;
-    if (move.j <= 0 || move.j >= (int)r2.customer_ids.size() - 1) return solution.total_cost;
+    if (move.i <= 0 || move.i >= (int)r1.customer_ids.size() - 1)
+        return solution.total_cost;
+    if (move.j <= 0 || move.j >= (int)r2.customer_ids.size() - 1)
+        return solution.total_cost;
 
     double old_cost = r1.total_cost + r2.total_cost;
 
@@ -486,7 +511,8 @@ double TabuSearch::apply_move_2opt_cross_with_delta(Solution &solution,
 
     double new_total = solution.total_cost - old_cost + new_cost_r1 + new_cost_r2;
 
-    if (commit) {
+    if (commit)
+    {
         r1 = temp_r1;
         r2 = temp_r2;
 
@@ -502,4 +528,3 @@ double TabuSearch::apply_move_2opt_cross_with_delta(Solution &solution,
 
     return new_total;
 }
-

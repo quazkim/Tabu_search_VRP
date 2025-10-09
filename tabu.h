@@ -24,17 +24,13 @@ private:
     const VRPInstance& vrp;
     int max_iterations;
     int tabu_tenure;
-    
-    
-   
     std::unordered_map<std::string, int> tabu_list;
-    
-    // Theo dõi các khách hàng vừa di chuyển
-    std::unordered_set<int> recently_moved_customers;
-
+    int last_iter;
 public:
-   TabuSearch(const VRPInstance& instance, int max_iters, int tenure);
+   TabuSearch(const VRPInstance& instance, int max_iters);
     Solution run(const Solution& initial_solution);
+    int get_last_iter() const { return last_iter; }
+    int get_tabu_tenure() const { return tabu_tenure; }
     
 private:
     std::string move_key(const Move& move) const;

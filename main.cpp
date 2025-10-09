@@ -12,8 +12,7 @@
 #include "initial_solution.h"
 
 using namespace std;
-const int max_iterations = 10000000;
-const int tabu_tenure = 35;
+const int max_iterations = 10000;
 
 int main(int argc, char *argv[])
 {
@@ -30,7 +29,7 @@ int main(int argc, char *argv[])
 
     string filename = base_path + instance_name + ".vrp";
 
-     //Chạy cả 2 mode cho 1 instance
+    // Chạy cả 2 mode cho 1 instance
     for (bool penalty_mode : {true, false})
     {
         USE_PENALTY = penalty_mode;
@@ -59,7 +58,7 @@ int main(int argc, char *argv[])
             evaluate_solution(sol, vrp, alpha, beta);
 
             auto start = chrono::high_resolution_clock::now();
-            TabuSearch tabu(vrp, max_iterations, tabu_tenure);
+            TabuSearch tabu(vrp, max_iterations);
             Solution best = tabu.run(sol);
             auto end = chrono::high_resolution_clock::now();
             chrono::duration<double> elapsed = end - start;
@@ -78,7 +77,12 @@ int main(int argc, char *argv[])
             string outname = instance_name +
                              (USE_PENALTY ? "_penalty_" : "_hard_") +
                              "run" + to_string(run) + ".sol";
-            write_solution_to_file(best, outname, filename, elapsed.count());
+            int stop_iter = tabu.get_last_iter();
+            int tenure_used = tabu.get_tabu_tenure();
+
+            write_solution_to_file(best, outname, filename, elapsed.count(),
+                                   vrp.vehicle_number, USE_PENALTY, alpha, beta,
+                                   stop_iter, tenure_used, vrp);
         }
     }
     return 0;
