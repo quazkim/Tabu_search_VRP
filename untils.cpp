@@ -52,10 +52,10 @@ double calculate_route_length(const std::vector<int>& customer_ids, const VRPIns
 bool is_feasible_solution(const Solution& sol, const VRPInstance& vrp) {
     for (const auto& route : sol.routes) {
         if (!is_feasible_route(route.customer_ids, vrp)) {
-            return true; // Có route vi phạm
+            return false; // Có route vi phạm
         }
     }
-    return false; // Tất cả các route đều hợp lệ
+    return true; // Tất cả các route đều hợp lệ
 }
 
 // Kiểm tra một solution có vi phạm tải trọng không

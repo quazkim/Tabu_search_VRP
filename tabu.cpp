@@ -14,7 +14,7 @@
 using namespace std;
 TabuSearch::TabuSearch(const VRPInstance &instance, int max_iters)
     : vrp(instance), max_iterations(max_iters), tabu_tenure(tabu_tenure) {
-       int n = (int)vrp.customers.size() - 1; // loại depot nếu có
+    int n = (int)vrp.customers.size() - 1; // loại depot nếu có
     double k = 0.1;  // ví dụ 10% số khách
     int r = 10;      // biên độ random thêm
     
@@ -129,7 +129,7 @@ Solution TabuSearch::run(const Solution &initial_solution)
         }
 
         // Điều chỉnh alpha, beta
-        if (is_feasible_solution(best_solution, vrp))
+        if (!is_feasible_solution(best_solution, vrp))
         {
             if (violate_capacity(best_solution, vrp))
                 alpha = std::min(alpha * (1 + delta), alpha_max);
