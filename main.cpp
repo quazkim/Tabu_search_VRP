@@ -12,7 +12,7 @@
 #include "initial_solution.h"
 
 using namespace std;
-const int max_iterations = 10000;
+const int max_iterations = 100000;
 
 int main(int argc, char *argv[])
 {
@@ -56,6 +56,8 @@ int main(int argc, char *argv[])
             Solution sol;
             initial_solution(vrp, sol, vrp.vehicle_number);
             evaluate_solution(sol, vrp, alpha, beta);
+            print_solution(sol,vrp)       ;
+
 
             auto start = chrono::high_resolution_clock::now();
             TabuSearch tabu(vrp, max_iterations);

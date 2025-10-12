@@ -42,14 +42,14 @@ Solution TabuSearch::run(const Solution &initial_solution)
     int no_improvement = 0;
     const int max_no_improvement = 30000;
     const int num_moves = 3;
-    const double delta1 = 0.5, delta2 = 0.3, delta3 = 0.2;
-    const double delta = 0.5; // tốc độ điều chỉnh
+    const double delta1 = 0.5, delta2 = 0.3, delta3 = 0.2, delta4 = 0.5; 
+    const double delta = 0.3; // tốc độ điều chỉnh
     const double alpha_min = 0.1, alpha_max = 100.0;
     const double beta_min = 0.1, beta_max = 100.0;
     std::vector<double> weights(num_moves, 1.0);
     std::vector<double> scores(num_moves, 0.0);
     std::vector<int> used_count(num_moves, 0);
-    int segment_length = 200;
+    int segment_length = 100;
     int iter;
     for ( iter = 0; iter < max_iterations; ++iter)
     {
@@ -118,7 +118,6 @@ Solution TabuSearch::run(const Solution &initial_solution)
         // Cập nhật weights sau mỗi segment
         if ((iter + 1) % segment_length == 0)
         {
-            const double delta4 = 0.5;
             for (int i = 0; i < num_moves; ++i)
             {
                 if (used_count[i] > 0)
@@ -245,7 +244,7 @@ void TabuSearch::find_best_move_10(const Solution &current_solution,
 
     for (size_t r1 = 0; r1 < current_solution.routes.size(); ++r1)
     {
-        for (size_t i = 1; i < current_solution.routes[r1].customer_ids.size() - 1; ++i)
+        for (size_t i = 0; i < current_solution.routes[r1].customer_ids.size() ; ++i)
         {
             int cust = current_solution.routes[r1].customer_ids[i];
             for (size_t r2 = 0; r2 < current_solution.routes.size(); ++r2)
@@ -291,11 +290,11 @@ void TabuSearch::find_best_move_11(const Solution &current_solution,
 
     for (size_t r1 = 0; r1 < current_solution.routes.size(); ++r1)
     {
-        for (size_t i = 1; i < current_solution.routes[r1].customer_ids.size() - 1; ++i)
+        for (size_t i = 0; i < current_solution.routes[r1].customer_ids.size() ; ++i)
         {
             for (size_t r2 = r1 + 1; r2 < current_solution.routes.size(); ++r2)
             {
-                for (size_t j = 1; j < current_solution.routes[r2].customer_ids.size() - 1; ++j)
+                for (size_t j = 0; j < current_solution.routes[r2].customer_ids.size(); ++j)
                 {
                     Move move(
                         1,
@@ -345,9 +344,9 @@ void TabuSearch::find_best_move_2opt_cross(const Solution &current_solution,
     {
         for (size_t r2 = r1 + 1; r2 < current_solution.routes.size(); ++r2)
         {
-            for (size_t i = 1; i < current_solution.routes[r1].customer_ids.size() - 1; ++i)
+            for (size_t i = 0; i < current_solution.routes[r1].customer_ids.size() ; ++i)
             {
-                for (size_t j = 1; j < current_solution.routes[r2].customer_ids.size() - 1; ++j)
+                for (size_t j = 0; j < current_solution.routes[r2].customer_ids.size() ; ++j)
                 {
                     Move move(
                         2,

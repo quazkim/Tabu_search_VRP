@@ -83,23 +83,39 @@ double evaluate_solution(Solution& sol, const VRPInstance& vrp, double alpha, do
     return sol.total_cost;
 }
 
-
-
-
-// Print solution to console
-void print_solution(const Solution& sol) {
+// Print solution to console with actual distances
+void print_solution(const Solution& sol, const VRPInstance& vrp) {
     std::cout << std::fixed << std::setprecision(2);
+    double total_distance = 0.0;
+
     for (size_t i = 0; i < sol.routes.size(); ++i) {
-        std::cout << "Route #" << i + 1 << ":  ";
-        for (int cid : sol.routes[i].customer_ids) {
-            std::cout << cid << " ";
+        std::cout << "Route #" << i + 1 << ":  0 ";
+        double route_distance = 0.0;
+        
+        if (!sol.routes[i].customer_ids.empty()) {
+            // Distance: depot to first
+            route_distance += vrp.distance_matrix[0][sol.routes[i].customer_ids[0]];
+            
+            // Print customers and add distances between them
+            for (size_t j = 0; j < sol.routes[i].customer_ids.size(); ++j) {
+                int cid = sol.routes[i].customer_ids[j];
+                std::cout << cid << " ";
+                
+                if (j + 1 < sol.routes[i].customer_ids.size()) {
+                    route_distance += vrp.distance_matrix[cid][sol.routes[i].customer_ids[j + 1]];
+                }
+            }
+            
+            // Distance: last customer back to depot
+            route_distance += vrp.distance_matrix[sol.routes[i].customer_ids.back()][0];
         }
-        std::cout << "0\tCost: " << sol.routes[i].total_cost << "\n";
+        
+        total_distance += route_distance;
+        std::cout << "0    Distance: " << route_distance + sol.routes[i].customer_ids.size()*vrp.service_time<< "\n";
     }
-    std::cout << "Total Cost: " << sol.total_cost << std::endl;
+    std::cout << "Total Cost: " << total_distance << std::endl;
 }
 
-// Export solution to a .sol file
 void write_solution_to_file(const Solution& sol,
                             const std::string& filename,
                             const std::string& vrp_name,
@@ -119,6 +135,7 @@ void write_solution_to_file(const Solution& sol,
     }
     fout << std::fixed << std::setprecision(2);
 
+    // Write header info
     fout << "Instance: " << vrp_name << "\n";
     fout << "Vehicle count: " << vehicle_count << "\n";
     fout << "Penalty mode: " << (penalty_mode ? 1 : 0) << "\n";
@@ -126,34 +143,39 @@ void write_solution_to_file(const Solution& sol,
     fout << "Iter stop: " << iter << "\n";
     fout << "Tabu tenure: " << tabu_tenure << "\n";
 
-    // In thông tin route + demand + cost
-    for (size_t i = 0; i < sol.routes.size(); ++i) {
-        fout << "Route #" << i + 1 << ": ";
-        int route_demand = 0;
-        double route_cost = 0.0;
+    double total_distance = 0.0;
 
-        for (size_t j = 0; j < sol.routes[i].customer_ids.size(); ++j) {
-            int cid = sol.routes[i].customer_ids[j];
-            fout << cid << " ";
-            if (cid >= 0 && cid < (int)vrp.customers.size())
+    // Write each route with actual distances
+    for (size_t i = 0; i < sol.routes.size(); ++i) {
+        fout << "Route #" << i + 1 << ": 0 ";
+        int route_demand = 0;
+        double route_distance = 0.0;
+
+        if (!sol.routes[i].customer_ids.empty()) {
+            // Distance: depot to first
+            route_distance += vrp.distance_matrix[0][sol.routes[i].customer_ids[0]];
+            
+            // Write customers and calculate distances
+            for (size_t j = 0; j < sol.routes[i].customer_ids.size(); ++j) {
+                int cid = sol.routes[i].customer_ids[j];
+                fout << cid << " ";
                 route_demand += vrp.customers[cid].demand;
 
-            if (j + 1 < sol.routes[i].customer_ids.size()) {
-                int cid_next = sol.routes[i].customer_ids[j + 1];
-                if (cid >= 0 && cid_next >= 0 &&
-                    cid < (int)vrp.distance_matrix.size() &&
-                    cid_next < (int)vrp.distance_matrix.size())
-                {
-                    route_cost += vrp.distance_matrix[cid][cid_next];
+                if (j + 1 < sol.routes[i].customer_ids.size()) {
+                    route_distance += vrp.distance_matrix[cid][sol.routes[i].customer_ids[j + 1]];
                 }
             }
+            
+            // Distance: last customer back to depot
+            route_distance += vrp.distance_matrix[sol.routes[i].customer_ids.back()][0];
         }
 
-        fout << "| Demand = " << route_demand 
-             << " | Cost = " << route_cost << "\n";
+        total_distance += route_distance;
+        fout << "0 | Demand = " << route_demand 
+             << " | Distance = " << route_distance + sol.routes[i].customer_ids.size()*vrp.service_time<< "\n";
     }
 
-    fout << "Total cost: " << sol.total_cost << "\n";
+    fout << "Total Cost: " << total_distance << "\n";
     fout << "Time: " << time << "\n";
     fout.close();
 }

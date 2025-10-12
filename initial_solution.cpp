@@ -8,83 +8,159 @@
 #include "untils.h"
 #include "initial_solution.h"
 using namespace std;
-vector<int> select_k_closest_customer(int customer_id, const VRPInstance& vrp, int k) {
-    vector<pair<int, double>> distances;
-    for (int i = 1; i < vrp.customers.size(); ++i) {
-        if (i != customer_id) {
-            double dist = euclidean_distance(vrp.customers[customer_id], vrp.customers[i]);
-            distances.emplace_back(i, dist);
-        }
-    }
-    sort(distances.begin(), distances.end(), [](const pair<int, double>& a, const pair<int, double>& b) {
-        return a.second < b.second;
-    });
 
-    vector<int> closest_customers;
-    for (int i = 0; i < k && i < (int)distances.size(); ++i) {
-        closest_customers.push_back(distances[i].first);
+// Chọn k khách xa depot nhất
+vector<int> select_k_farthest_customers(const VRPInstance& vrp, int k) {
+    vector<pair<int, double>> distances;
+    for (int i = 1; i < (int)vrp.customers.size(); ++i) {
+        double dist = euclidean_distance(vrp.customers[0], vrp.customers[i]);
+        distances.emplace_back(i, dist);
     }
-    return closest_customers;
+    // Sort theo khoảng cách giảm dần (xa nhất trước)
+    sort(distances.begin(), distances.end(),
+         [](const auto& a, const auto& b) { return a.second > b.second; });
+
+    vector<int> farthest;
+    for (int i = 0; i < k && i < (int)distances.size(); ++i) {
+        farthest.push_back(distances[i].first);
+    }
+    return farthest;
 }
 
 void initial_solution(const VRPInstance& vrp, Solution& sol, int k) {
-    sol.routes.resize(k);
+    sol.routes.clear();
+    sol.total_cost = 0.0;
+
+    int n_customers = (int)vrp.customers.size() - 1;
+    if (n_customers <= 0) return;
+
+    k = std::max(1, std::min(k, n_customers));
     vector<bool> visited(vrp.customers.size(), false);
     visited[0] = true;
 
-    vector<int> selected_customers = select_k_closest_customer(0, vrp, k);
-    for (int i = 0; i < k; ++i) {
-        int customer_id = selected_customers[i];
-        visited[customer_id] = true;
-
-        Route route;
-        route.customer_ids.push_back(0);
-        route.customer_ids.push_back(customer_id);
-        route.total_demand = vrp.customers[customer_id].demand;
-        route.total_cost = euclidean_distance(vrp.customers[0], vrp.customers[customer_id]);
-
-        sol.routes[i] = route;
+    // Seed routes với k khách xa depot nhất
+    vector<int> seeds = select_k_farthest_customers(vrp, k);
+    for (int s : seeds) {
+        Route r;
+        r.customer_ids = { s };
+        r.total_demand = calculate_total_demand(r.customer_ids, vrp);
+        r.total_cost = calculate_route_length(r.customer_ids, vrp);
+        sol.routes.push_back(r);
+        visited[s] = true;
     }
 
-    for (int cust_id = 1; cust_id < (int)vrp.customers.size(); ++cust_id) {
-        if (visited[cust_id]) continue;
+    // Thêm route rỗng nếu cần
+    while ((int)sol.routes.size() < k) {
+        Route r;
+        r.customer_ids.clear();
+        r.total_demand = 0;
+        r.total_cost = 0.0;
+        sol.routes.push_back(r);
+    }
 
-        double best_increase = 1e9;
-        int best_route = -1;
-        int best_pos = -1;
+    // Tính score cho mỗi khách chưa được gán
+    vector<pair<int, double>> unassigned;
+    for (int i = 1; i < (int)vrp.customers.size(); ++i) {
+        if (!visited[i]) {
+            // Score = demand*(0.7) + distance_to_depot*(0.3)
+            double dist = euclidean_distance(vrp.customers[0], vrp.customers[i]);
+            double score = 0.7 * vrp.customers[i].demand + 0.3 * dist;
+            unassigned.emplace_back(i, score);
+        }
+    }
+    
+    // Sort theo score giảm dần (ưu tiên high demand & far customers)
+    sort(unassigned.begin(), unassigned.end(),
+         [](const auto& a, const auto& b) { return a.second > b.second; });
 
-        for (int r = 0; r < k; ++r) {
+    // Greedy assignment cho từng khách
+    for (const auto& [cust_id, cust_score] : unassigned) {
+        struct BestPos {
+            int route_idx = -1;
+            int pos = -1;
+            double cost_increase = std::numeric_limits<double>::infinity();
+            double route_length = 0;
+            double balanced_score = std::numeric_limits<double>::infinity();
+        } best;
+
+        // Tính độ dài trung bình của các route
+        double avg_length = 0.0;
+        int non_empty_routes = 0;
+        for (const auto& r : sol.routes) {
+            if (!r.customer_ids.empty()) {
+                avg_length += calculate_route_length(r.customer_ids, vrp);
+                non_empty_routes++;
+            }
+        }
+        avg_length = non_empty_routes > 0 ? avg_length / non_empty_routes : 0;
+
+        // Thử mọi vị trí có thể
+        for (int r = 0; r < (int)sol.routes.size(); ++r) {
             const Route& route = sol.routes[r];
-            if (route.total_demand + vrp.customers[cust_id].demand > vrp.capacity)
-                continue;
+            double current_length = calculate_route_length(route.customer_ids, vrp);
+            
+            for (int pos = 0; pos <= (int)route.customer_ids.size(); ++pos) {
+                vector<int> temp_ids = route.customer_ids;
+                temp_ids.insert(temp_ids.begin() + pos, cust_id);
 
-            for (int pos = 1; pos <= (int)route.customer_ids.size(); ++pos) {
-                int prev_cust = route.customer_ids[pos - 1];
-                int next_cust = (pos == (int)route.customer_ids.size()) ? 0 : route.customer_ids[pos];
+                int temp_demand = calculate_total_demand(temp_ids, vrp);
+                if (temp_demand > vrp.capacity) continue;
 
-                double cost_before = euclidean_distance(vrp.customers[prev_cust], vrp.customers[next_cust]);
-                double cost_after = euclidean_distance(vrp.customers[prev_cust], vrp.customers[cust_id]) +
-                                    euclidean_distance(vrp.customers[cust_id], vrp.customers[next_cust]);
+                double new_length = calculate_route_length(temp_ids, vrp);
+                double increase = new_length - current_length;
 
-                double increase = cost_after - cost_before;
+                // Tính balanced_score dựa trên:
+                // 1. Tăng chi phí (increase)
+                // 2. Độ lệch so với độ dài trung bình
+                // 3. Số khách trong route
+                double length_deviation = std::abs(new_length - avg_length);
+                double balanced_score = increase + 
+                                     0.3 * length_deviation + 
+                                     0.2 * temp_ids.size();
 
-                if (increase < best_increase) {
-                    best_increase = increase;
-                    best_route = r;
-                    best_pos = pos;
+                // Chấp nhận nếu:
+                // 1. Thỏa distance constraint, HOẶC
+                // 2. Vi phạm ít hơn best hiện tại
+                if (!std::isfinite(vrp.distance) || 
+                    new_length <= vrp.distance || 
+                    (best.route_idx != -1 && new_length < best.route_length)) {
+                    
+                    if (balanced_score < best.balanced_score) {
+                        best.route_idx = r;
+                        best.pos = pos;
+                        best.cost_increase = increase;
+                        best.route_length = new_length;
+                        best.balanced_score = balanced_score;
+                    }
                 }
             }
         }
 
-        if (best_route != -1) {
-            Route& route = sol.routes[best_route];
-            route.customer_ids.insert(route.customer_ids.begin() + best_pos, cust_id);
-            route.total_demand += vrp.customers[cust_id].demand;
-            route.total_cost += best_increase;
+        // Insert vào vị trí tốt nhất nếu tìm thấy
+        if (best.route_idx != -1) {
+            Route& route = sol.routes[best.route_idx];
+            route.customer_ids.insert(route.customer_ids.begin() + best.pos, cust_id);
+            route.total_demand = calculate_total_demand(route.customer_ids, vrp);
+            route.total_cost = calculate_route_length(route.customer_ids, vrp);
             visited[cust_id] = true;
         } else {
-            std::cerr << "Không thể gán khách hàng " << cust_id << " do vượt tải trọng.\n";
+            // Bắt buộc tạo route mới
+            Route newr;
+            newr.customer_ids = { cust_id };
+            newr.total_demand = calculate_total_demand(newr.customer_ids, vrp);
+            newr.total_cost = calculate_route_length(newr.customer_ids, vrp);
+            sol.routes.push_back(newr);
+            visited[cust_id] = true;
         }
     }
+
+    // Finalize total cost
+    sol.total_cost = 0.0;
+    for (auto &r : sol.routes) {
+        r.total_demand = calculate_total_demand(r.customer_ids, vrp);
+        r.total_cost = calculate_route_length(r.customer_ids, vrp);
+        sol.total_cost += r.total_cost;
+    }
 }
+
 
