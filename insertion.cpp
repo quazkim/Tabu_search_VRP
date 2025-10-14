@@ -49,7 +49,7 @@ void local_post_optimization(Route& route, const VRPInstance& vrp, double alpha,
             double best_cost = std::numeric_limits<double>::max();
             size_t best_pos = 0;
 
-            for (size_t j = 0; j <= temp.size(); ++j) {
+            for (size_t j = 0; j < temp.size(); ++j) {
                 std::vector<int> trial = temp;
                 trial.insert(trial.begin() + j, cust);
 

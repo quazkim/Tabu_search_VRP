@@ -23,6 +23,8 @@ TabuSearch::TabuSearch(const VRPInstance &instance, int max_iters)
 
 Solution TabuSearch::run(const Solution &initial_solution)
 {
+    double alpha = 0.1;
+    double beta = 0.1;
     Solution current_solution = initial_solution;
     Solution best_solution = initial_solution;          // có thể vi phạm
     Solution best_feasible_solution = initial_solution; // chỉ lưu nghiệm hợp lệ
@@ -43,7 +45,7 @@ Solution TabuSearch::run(const Solution &initial_solution)
     const int max_no_improvement = 30000;
     const int num_moves = 3;
     const double delta1 = 0.5, delta2 = 0.3, delta3 = 0.2, delta4 = 0.5; 
-    const double delta = 0.3; // tốc độ điều chỉnh
+    const double delta = 1; // tốc độ điều chỉnh
     const double alpha_min = 0.1, alpha_max = 100.0;
     const double beta_min = 0.1, beta_max = 100.0;
     std::vector<double> weights(num_moves, 1.0);
@@ -53,6 +55,15 @@ Solution TabuSearch::run(const Solution &initial_solution)
     int iter;
     for ( iter = 0; iter < max_iterations; ++iter)
     {
+        if (iter % 500 == 0) {
+        cout << "Iter " << iter 
+         << "  current=" << current_solution.total_cost 
+         << "  best=" << best_solution.total_cost 
+         << "  feasible=" << best_feasible_solution.total_cost 
+         << "  alpha=" << alpha 
+         << "  beta=" << beta << endl;
+        }
+
         Move best_move(0, -1, -1, -1, -1, -1, -1);
         double best_delta = std::numeric_limits<double>::max();
         bool move_found = false;
@@ -128,14 +139,14 @@ Solution TabuSearch::run(const Solution &initial_solution)
         }
 
         // Điều chỉnh alpha, beta
-        if (!is_feasible_solution(best_solution, vrp))
+        if (!is_feasible_solution(current_solution, vrp))
         {
-            if (violate_capacity(best_solution, vrp))
+            if (violate_capacity(current_solution, vrp))
                 alpha = std::min(alpha * (1 + delta), alpha_max);
             else
                 alpha = std::max(alpha * (1 - delta), alpha_min);
 
-            if (violate_length(best_solution, vrp))
+            if (violate_length(current_solution, vrp))
                 beta = std::min(beta * (1 + delta), beta_max);
             else
                 beta = std::max(beta * (1 - delta), beta_min);
@@ -410,6 +421,8 @@ double TabuSearch::apply_move_10_with_delta(Solution &solution,
     double new_cost_to = evaluate_route_with_penalty(temp_to, vrp, alpha, beta);
 
     double new_total = solution.total_cost - old_cost + new_cost_from + new_cost_to;
+     local_post_optimization(from_route, vrp, alpha, beta);
+     local_post_optimization(to_route, vrp, alpha, beta);
 
     if (commit)
     {
@@ -417,8 +430,8 @@ double TabuSearch::apply_move_10_with_delta(Solution &solution,
         to_route = temp_to;
 
         //  Tối ưu cục bộ từng route
-        local_post_optimization(from_route, vrp, alpha, beta);
-        local_post_optimization(to_route, vrp, alpha, beta);
+        /*local_post_optimization(from_route, vrp, alpha, beta);
+        local_post_optimization(to_route, vrp, alpha, beta);*/
 
         //  Cập nhật lại chi phí chính xác sau tối ưu
         from_route.total_cost = evaluate_route_with_penalty(from_route, vrp, alpha, beta);
@@ -449,7 +462,8 @@ double TabuSearch::apply_move_11_with_delta(Solution &solution,
 
     // Hoán đổi khách hàng
     std::swap(temp_r1.customer_ids[move.i], temp_r2.customer_ids[move.j]);
-
+    local_post_optimization(temp_r1, vrp, alpha, beta);
+    local_post_optimization(temp_r2, vrp, alpha, beta);
     // Nếu commit thì tối ưu cục bộ 2 route
     if (commit)
     {
@@ -509,6 +523,8 @@ double TabuSearch::apply_move_2opt_cross_with_delta(Solution &solution,
     double new_cost_r2 = evaluate_route_with_penalty(temp_r2, vrp, alpha, beta);
 
     double new_total = solution.total_cost - old_cost + new_cost_r1 + new_cost_r2;
+    local_post_optimization(r1, vrp, alpha, beta);
+    local_post_optimization(r2, vrp, alpha, beta);
 
     if (commit)
     {
@@ -516,8 +532,8 @@ double TabuSearch::apply_move_2opt_cross_with_delta(Solution &solution,
         r2 = temp_r2;
 
         // Gọi tối ưu cục bộ để cải thiện (giống bản gốc)
-        local_post_optimization(r1, vrp, alpha, beta);
-        local_post_optimization(r2, vrp, alpha, beta);
+        /*local_post_optimization(r1, vrp, alpha, beta);
+        local_post_optimization(r2, vrp, alpha, beta);*/
 
         // Cập nhật chi phí mới
         r1.total_cost = evaluate_route_with_penalty(r1, vrp, alpha, beta);
