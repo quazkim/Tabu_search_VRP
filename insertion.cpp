@@ -71,3 +71,43 @@ void local_post_optimization(Route& route, const VRPInstance& vrp, double alpha,
         }
     }
 }
+// Thêm vào tệp insertion.cpp
+
+// GENI-like insertion: insert customer into best position across ALL routes
+void insert_customer_any_route(Solution& solution, int customer_id, const VRPInstance& vrp, double alpha, double beta) {
+    double min_cost_increase = std::numeric_limits<double>::max();
+    int best_route_idx = -1;
+
+    // Lặp qua tất cả các tuyến trong giải pháp để tìm tuyến tốt nhất
+    for (size_t i = 0; i < solution.routes.size(); ++i) {
+        // Lấy chi phí hiện tại của tuyến
+        double cost_before = evaluate_route_with_penalty(solution.routes[i], vrp, alpha, beta);
+
+        // Tạo một bản sao của tuyến để thử nghiệm
+        Route temp_route = solution.routes[i];
+        
+        // DÙNG HÀM CỦA BẠN: Tìm vị trí chèn tốt nhất trong tuyến tạm thời này
+        insert_customer_best_position(temp_route, customer_id, vrp, alpha, beta);
+
+        // Lấy chi phí sau khi chèn
+        double cost_after = evaluate_route_with_penalty(temp_route, vrp, alpha, beta);
+
+        // Tính toán chi phí tăng thêm
+        double cost_increase = cost_after - cost_before;
+
+        if (cost_increase < min_cost_increase) {
+            min_cost_increase = cost_increase;
+            best_route_idx = i;
+        }
+    }
+
+    // Nếu đã tìm thấy một tuyến phù hợp
+    if (best_route_idx != -1) {
+        // Chèn khách hàng vào tuyến tốt nhất đã tìm thấy (lần này là chèn thật)
+        insert_customer_best_position(solution.routes[best_route_idx], customer_id, vrp, alpha, beta);
+    } else if (!solution.routes.empty()) {
+        // Fallback: nếu không có gì tốt hơn, chèn vào tuyến đầu tiên
+        insert_customer_best_position(solution.routes[0], customer_id, vrp, alpha, beta);
+    }
+    // (Nếu không có tuyến nào, khách hàng sẽ bị bỏ qua - cần xử lý nếu có trường hợp đó)
+}

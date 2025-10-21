@@ -16,11 +16,14 @@ struct Move {
     int from_route, to_route;
     int customer_id, customer_id2;
     int i, j;
-    Move(int t, int fr, int tr, int cid, int cid2 = -1, int ii = -1, int jj = -1)
-        : type(t), from_route(fr), to_route(tr), customer_id(cid), customer_id2(cid2), i(ii), j(jj) {}
+    int block_size;
+    Move(int t, int fr, int tr, int cid, int cid2 = -1, int ii = -1, int jj = -1, int bs = 1)
+        : type(t), from_route(fr), to_route(tr), customer_id(cid), customer_id2(cid2), i(ii), j(jj), block_size(bs) {}
 };
 class TabuSearch {
 private:
+    double alpha; 
+    double beta;  
     const VRPInstance& vrp;
     int max_iterations;
     int tabu_tenure;
@@ -48,6 +51,14 @@ private:
     double apply_move_10_with_delta(Solution &solution, const Move &move,bool commit);
     double apply_move_11_with_delta(Solution &solution, const Move &move, bool commit);
     double apply_move_2opt_cross_with_delta(Solution &solution, const Move &move, bool commit);
+    bool try_repair_solution(Solution& solution, double alpha, double beta);
+    void find_best_move_2opt_star(const Solution &current_solution, Solution &best_solution, double &best_delta, Move &best_move, bool &move_found, int iter);
+    void find_best_move_or_opt(const Solution &current_solution, Solution &best_solution, double &best_delta, Move &best_move, bool &move_found, int iter);
+    void find_best_move_relocate_pair(const Solution &current_solution, Solution &best_solution, double &best_delta, Move &best_move, bool &move_found, int iter);
+
+    double apply_move_2opt_star_with_delta(Solution &solution, const Move &move, bool commit);
+    double apply_move_or_opt_with_delta(Solution &solution, const Move &move, bool commit);
+    double apply_move_relocate_pair_with_delta(Solution &solution, const Move &move, bool commit);
 };
 #endif // TABU_H
 

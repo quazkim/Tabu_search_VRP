@@ -12,7 +12,7 @@
 #include "initial_solution.h"
 
 using namespace std;
-const int max_iterations = 100000;
+const int max_iterations = 50000;
 
 int main(int argc, char *argv[])
 {

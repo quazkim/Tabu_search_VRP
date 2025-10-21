@@ -21,7 +21,7 @@ def read_sol_file(sol_filepath):
             parts = line.split("|")
             alpha = float(parts[0].split(":",1)[1].strip())
             beta  = float(parts[1].split(":",1)[1].strip())
-        elif line.startswith("Cost:"):
+        elif line.startswith("Total Cost:"):
             cost = float(line.split(":", 1)[1].strip())
         elif line.startswith("Time:"):
             time = float(line.split(":", 1)[1].strip())

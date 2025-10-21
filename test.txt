@@ -1,4 +1,17 @@
-g++ -std=c++17 -O2 -o main.exe main.cpp initial_solution.cpp insertion.cpp solution.cpp tabu.cpp untils.cpp vrp_parser.cpp config.cpp
-.\main.exe "C:\LabDrone\Taburoute VRP\Vrp-Set-CMT\CMT\CMT8.vrp"
-python writetoexcelfile.py
+#include<alglogrim>
+int main (){
+   
+    int A;
+    cin<<A;
+    int sum = 0;
+    int output = 0;
+    for(int i = 1, i <= 1e6;i++){
+        sum+=i;
+        if(sum>=A){
+            output = i ;
+            break
+        } 
+    }
+    cout>>output;
+}
 

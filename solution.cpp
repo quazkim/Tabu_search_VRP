@@ -4,6 +4,7 @@
 #include <vector>
 #include <iostream>
 #include <iomanip>
+#include <algorithm>
 #include <fstream>
 #include <string>
 #include "solution.h" // Route, Solution, VRPInstance
@@ -23,10 +24,11 @@ struct Solution {
 
 // Evaluate a route: compute demand and cost
 // Evaluate một tuyến
+using namespace std;
 double evaluate_route_with_penalty(Route& route, const VRPInstance& vrp, double alpha, double beta) {
     if (route.customer_ids.empty()) {
         // Bỏ qua route rỗng
-        return -1.0;
+        return 0.0;
     }
 
     int total_demand = 0;
@@ -46,10 +48,10 @@ double evaluate_route_with_penalty(Route& route, const VRPInstance& vrp, double 
         // Phiên bản có penalty
         double penalty = 0.0;
         if (total_demand > vrp.capacity) {
-            penalty += alpha * (total_demand - vrp.capacity);
+            penalty += alpha * max(0,total_demand - vrp.capacity);
         }
         if (total_length > vrp.distance) {
-            penalty += beta * (total_length - vrp.distance);
+            penalty += beta * max(0.0,((total_length - vrp.distance)/vrp.distance)*total_length);
         }
         return total_length + penalty;
     } else {
@@ -62,25 +64,37 @@ double evaluate_route_with_penalty(Route& route, const VRPInstance& vrp, double 
 }
 
 // Evaluate toàn bộ solution
-double evaluate_solution(Solution& sol, const VRPInstance& vrp, double alpha, double beta) {
-    sol.total_cost = 0.0;
-    for (auto& route : sol.routes) {
-        double cost = evaluate_route_with_penalty(route, vrp, alpha, beta);
+// Trong solution.cpp
+// Sửa lại hàm evaluate_solution
 
-        if (cost < 0) {
-            // Route rỗng → bỏ qua
+double evaluate_solution(Solution& sol, const VRPInstance& vrp, double alpha, double beta) {
+    double total_penalized_cost = 0.0;
+    double total_actual_cost = 0.0; // Thêm biến này
+
+    for (auto& route : sol.routes) {
+        // evaluate_route_with_penalty đã cập nhật route.total_cost (chi phí thực)
+        // và route.total_demand
+        double penalized_cost = evaluate_route_with_penalty(route, vrp, alpha, beta);
+
+        if (penalized_cost < 0) { // Tuyến rỗng
             continue;
         }
 
-        if (!USE_PENALTY && cost >= 1e9) {
-            // Nếu 1 tuyến không hợp lệ trong chế độ No Penalty
+        if (!USE_PENALTY && penalized_cost >= 1e9) {
+            // Chế độ Hard và vi phạm
             sol.total_cost = 1e9;
-            return sol.total_cost;
+            return 1e9;
         }
 
-        sol.total_cost += cost;
+        total_penalized_cost += penalized_cost;
+        total_actual_cost += route.total_cost; // Cộng chi phí thực
     }
-    return sol.total_cost;
+    
+    // Cập nhật chi phí THỰC của giải pháp
+    sol.total_cost = total_actual_cost; 
+    
+    // Trả về chi phí CÓ PHẠT để thuật toán sử dụng
+    return total_penalized_cost;
 }
 
 // Print solution to console with actual distances
