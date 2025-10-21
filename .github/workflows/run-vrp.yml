@@ -1,0 +1,61 @@
+name: Chạy dự án VRP
+
+on:
+  push:
+    branches: [ main ] # Kích hoạt khi push lên nhánh main
+  workflow_dispatch:
+jobs:
+  build-and-run-vrp:
+    # Phải chạy trên Windows vì bạn biên dịch ra file .exe
+    runs-on: windows-latest
+
+    steps:
+      # Bước 1: Lấy code từ repo về máy chạy
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      # Bước 2: Cài đặt môi trường Python (cho file .py)
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      # Bước 3: Cài đặt các thư viện Python
+      # Giả sử file .py của bạn cần pandas và openpyxl để ghi Excel
+      # Thay thế bằng thư viện bạn thực sự dùng
+      - name: Install Python dependencies
+        run: pip install pandas openpyxl
+
+      # Bước 4: Biên dịch C++
+      # (Lệnh g++ đã có sẵn trên runner windows-latest)
+      - name: Biên dịch C++
+        run: g++ -std=c++17 -O2 -o main.exe main.cpp initial_solution.cpp insertion.cpp solution.cpp tabu.cpp untils.cpp vrp_parser.cpp config.cpp
+        shell: cmd # Chạy bước này bằng Command Prompt
+
+      # Bước 5: Chạy 14 instances
+      - name: Chạy 14 instances VRP
+        run: |
+          REM Đặt biến môi trường VRP_PATH thành đường dẫn tương đối
+          set VRP_PATH=.\Vrp-Set-CMT\CMT
+          
+          REM Lặp và chạy tuần tự 14 lần (KHÔNG dùng "start")
+          for /L %%i in (1,1,14) do (
+              echo Đang chạy CMT%%i ...
+              main.exe "%VRP_PATH%" "CMT%%i"
+          )
+        shell: cmd # Rất quan trọng: Phải dùng shell: cmd để cú pháp for /L hoạt động
+
+      # Bước 6: Chạy script Python để tổng hợp kết quả
+      - name: Ghi kết quả vào Excel
+        run: python writetoexcelfile.py
+
+      # Bước 7 (Quan trọng): Lưu file Excel kết quả
+      # File tạo ra sẽ bị xóa khi máy ảo tắt,
+      # nên ta phải lưu nó lại làm "Artifact" (Hiện vật)
+      - name: Upload Excel result
+        uses: actions/upload-artifact@v4
+        with:
+          name: ket-qua-tinh-toan-vrp
+          # !!! THAY THẾ 'ten-file-ket-qua.xlsx' 
+          # bằng tên file Excel mà file python của bạn tạo ra
+          path: ten-file-ket-qua.xlsx
