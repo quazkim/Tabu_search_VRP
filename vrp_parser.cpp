@@ -109,7 +109,7 @@ std::string get_instance_name_from_path(const std::string& filepath) {
 }
 
 bool read_vehicle_count(const std::string& instance_name, VRPInstance& vrp) {
-    const std::string count_file = "C:\\LabDrone\\Taburoute VRP\\cmt_vehicle_counts.txt";
+    const std::string count_file = "cmt_vehicle_counts.txt";
     std::ifstream fin(count_file);
     if (!fin) {
         std::cerr << "Error opening vehicle count file: " << count_file << std::endl;
