@@ -48,6 +48,8 @@ jobs:
       # Bước 6: Chạy script Python để tổng hợp kết quả
       - name: Ghi kết quả vào Excel
         run: python writetoexcelfile.py
+        env: 
+          PYTHONIOENCODING: 'UTF-8'
 
       # Bước 7 (Quan trọng): Lưu file Excel kết quả
       # File tạo ra sẽ bị xóa khi máy ảo tắt,
