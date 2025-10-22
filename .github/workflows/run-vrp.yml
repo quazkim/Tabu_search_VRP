@@ -39,7 +39,7 @@ jobs:
           set VRP_PATH=.\Vrp-Set-CMT\CMT
           
           REM Lặp và chạy tuần tự 14 lần (KHÔNG dùng "start")
-          for /L %%i in (1,1,9) do (
+          for /L %%i in (1,1,1) do (
               echo Đang chạy CMT%%i ...
               main.exe "%VRP_PATH%" "CMT%%i"
           )
