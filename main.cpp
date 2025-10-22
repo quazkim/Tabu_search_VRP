@@ -56,7 +56,7 @@ int main(int argc, char *argv[])
             Solution sol;
             initial_solution(vrp, sol, vrp.vehicle_number);
             evaluate_solution(sol, vrp, alpha, beta);
-            print_solution(sol,vrp)       ;
+            // print_solution(sol,vrp)       ;
 
 
             auto start = chrono::high_resolution_clock::now();

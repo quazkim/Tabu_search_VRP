@@ -56,22 +56,22 @@ Solution TabuSearch::run(const Solution &initial_solution)
     int iter;
     for ( iter = 0; iter < max_iterations; ++iter)
     {
-        if (iter % 500 == 0) {
-        cout << "Iter " << iter 
-         << "  current=" << current_solution.total_cost 
-         << "  best=" << best_solution.total_cost 
-         << "  feasible=" << best_feasible_solution.total_cost 
-         << "  alpha=" << alpha 
-         << "  beta=" << beta ;
-         double delta_capacity = 0;
-         for (size_t r2 = 0; r2 < current_solution.routes.size(); ++r2) delta_capacity +=  max(0,(current_solution.routes[r2].total_demand-vrp.capacity));
-         cout <<" delta capacity "<<delta_capacity; 
-          double delta_distance = 0;
-         for (size_t r2 = 0; r2 < current_solution.routes.size(); ++r2) delta_distance +=  max(0.0, (current_solution.routes[r2].total_cost-vrp.distance));
-         cout <<" delta distance "<<delta_distance<<endl; 
-        log_tabu_list(iter);
+        // if (iter % 500 == 0) {
+        // cout << "Iter " << iter 
+        //  << "  current=" << current_solution.total_cost 
+        //  << "  best=" << best_solution.total_cost 
+        //  << "  feasible=" << best_feasible_solution.total_cost 
+        //  << "  alpha=" << alpha 
+        //  << "  beta=" << beta ;
+        //  double delta_capacity = 0;
+        //  for (size_t r2 = 0; r2 < current_solution.routes.size(); ++r2) delta_capacity +=  max(0,(current_solution.routes[r2].total_demand-vrp.capacity));
+        //  cout <<" delta capacity "<<delta_capacity; 
+        //   double delta_distance = 0;
+        //  for (size_t r2 = 0; r2 < current_solution.routes.size(); ++r2) delta_distance +=  max(0.0, (current_solution.routes[r2].total_cost-vrp.distance));
+        //  cout <<" delta distance "<<delta_distance<<endl; 
+        // log_tabu_list(iter);
 
-        }
+        // }
 
         Move best_move(0, -1, -1, -1, -1, -1, -1);
         double best_delta = std::numeric_limits<double>::max();
