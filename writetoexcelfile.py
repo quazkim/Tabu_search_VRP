@@ -59,8 +59,8 @@ def update_excel(excel_filepath, sol_filepath):
 
 # =====================
 # Ví dụ chạy cho nhiều file .sol
-excel_path = r"c:\LabDrone\Taburoute VRP\final_result.xlsx"
-sol_folder = r"c:\LabDrone\Taburoute VRP"
+excel_path = "final_result.xlsx"
+sol_folder = "."
 
 for fname in os.listdir(sol_folder):
     if fname.endswith(".sol"):
