@@ -25,16 +25,17 @@ int calculate_total_demand(const std::vector<int>& customer_ids, const VRPInstan
     return total;
 }
 
-// Kiểm tra một tuyến có hợp lệ hay không (không vượt quá tải trọng)
+// Kiểm tra một tuyến có hợp lệ hay không (không vượt quá tải trọng và distance)
 bool is_feasible_route(const std::vector<int>& customer_ids, const VRPInstance& vrp) {
     int total_demand = calculate_total_demand(customer_ids, vrp);
-    double route_length = calculate_route_length(customer_ids, vrp);
-    return total_demand <= vrp.capacity && (vrp.distance == 0 || route_length <= vrp.distance);
-   
+    // Ràng buộc distance: travel + service time
+    double route_duration = calculate_route_length(customer_ids, vrp) + customer_ids.size() * vrp.service_time;
+    return total_demand <= vrp.capacity && (vrp.distance == 0 || route_duration <= vrp.distance);
 }
 
 
-// Tính tổng độ dài của một tuyến (bắt đầu và kết thúc tại depot 0)
+// Tính tổng độ dài travel của một tuyến (bắt đầu và kết thúc tại depot 0)
+// CHỈ travel cost, KHÔNG tính service time
 double calculate_route_length(const std::vector<int>& customer_ids, const VRPInstance& vrp) {
     if (customer_ids.empty()) return 0.0;
     double total = 0.0;
@@ -44,8 +45,6 @@ double calculate_route_length(const std::vector<int>& customer_ids, const VRPIns
         prev = id;
     }
     total += vrp.distance_matrix[prev][0];
-    // Cộng thêm service time cho mỗi khách hàng (không tính depot)
-    total += customer_ids.size() * vrp.service_time;
     return total;
 }
 // Kiểm tra một solution có hợp lệ hay không
@@ -71,8 +70,10 @@ bool violate_capacity(const Solution& sol, const VRPInstance& vrp) {
 bool violate_length(const Solution& sol, const VRPInstance& vrp) {
     if (vrp.distance == 0) return false; // Không giới hạn chiều dài
     for (const auto& route : sol.routes) {
-        double route_length = calculate_route_length(route.customer_ids, vrp);
-        if (route_length > vrp.distance) return true;
+        // Ràng buộc: travel + service time
+        double route_duration = calculate_route_length(route.customer_ids, vrp) 
+                               + route.customer_ids.size() * vrp.service_time;
+        if (route_duration > vrp.distance) return true;
     }
     return false;
 }

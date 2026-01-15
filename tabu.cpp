@@ -15,11 +15,17 @@
 using namespace std;
 TabuSearch::TabuSearch(const VRPInstance &instance, int max_iters)
     : vrp(instance), max_iterations(max_iters), tabu_tenure(0) {
-    int n = (int)vrp.customers.size() - 1; // loại depot nếu có
-    double k = 0.2;  // ví dụ 10% số khách
-    int r = 10;      // biên độ random thêm
+    int n = (int)vrp.customers.size() - 1; // số khách hàng
     
-    tabu_tenure = (int)(k * n) + (rand() % (r + 1));  
+    // Theo Gendreau et al. (1994) - Taburoute paper
+    // Tabu tenure nên nhỏ: θ = 5 + random(0, 10) cho mọi instance size
+    // Hoặc công thức động: θ = 7.5 * log10(n) + random(-2, 2)
+    double base_tenure = 7.5 * log10(std::max(n, 10));
+    int random_offset = (rand() % 5) - 2;  // random từ -2 đến +2
+    tabu_tenure = std::max(5, (int)(base_tenure + random_offset));
+    
+    // Giới hạn tenure trong khoảng 5-20
+    tabu_tenure = std::min(tabu_tenure, 20);
     }
 
 Solution TabuSearch::run(const Solution &initial_solution)
@@ -44,6 +50,9 @@ Solution TabuSearch::run(const Solution &initial_solution)
 
     int no_improvement = 0;
     const int max_no_improvement = 30000;
+    const int perturbation_threshold = 500;  // Thực hiện perturbation sau 500 iterations không cải thiện
+    int perturbation_count = 0;
+    const int max_perturbations = 20;  // Giới hạn số lần perturbation
     const int num_moves = 6;
     const double delta1 = 0.5, delta2 = 0.3, delta3 = 0.2, delta4 = 0.5; 
     const double delta = 0.3; // tốc độ điều chỉnh
@@ -56,23 +65,6 @@ Solution TabuSearch::run(const Solution &initial_solution)
     int iter;
     for ( iter = 0; iter < max_iterations; ++iter)
     {
-        // if (iter % 500 == 0) {
-        // cout << "Iter " << iter 
-        //  << "  current=" << current_solution.total_cost 
-        //  << "  best=" << best_solution.total_cost 
-        //  << "  feasible=" << best_feasible_solution.total_cost 
-        //  << "  alpha=" << alpha 
-        //  << "  beta=" << beta ;
-        //  double delta_capacity = 0;
-        //  for (size_t r2 = 0; r2 < current_solution.routes.size(); ++r2) delta_capacity +=  max(0,(current_solution.routes[r2].total_demand-vrp.capacity));
-        //  cout <<" delta capacity "<<delta_capacity; 
-        //   double delta_distance = 0;
-        //  for (size_t r2 = 0; r2 < current_solution.routes.size(); ++r2) delta_distance +=  max(0.0, (current_solution.routes[r2].total_cost-vrp.distance));
-        //  cout <<" delta distance "<<delta_distance<<endl; 
-        // log_tabu_list(iter);
-
-        // }
-
         Move best_move(0, -1, -1, -1, -1, -1, -1);
         double best_delta = std::numeric_limits<double>::max();
         bool move_found = false;
@@ -117,6 +109,7 @@ else if (move_index == 5)
             {
                 best_solution = current_solution;
                 no_improvement = 0;
+                
                 Solution repaired_solution = best_solution; // Tạo một bản sao để sửa
                 if (try_repair_solution(repaired_solution, alpha, beta)) {
                     // Nếu sửa thành công và nó tốt hơn best_feasible hiện tại
@@ -144,6 +137,23 @@ else if (move_index == 5)
         else
         {
             no_improvement++;
+        }
+
+        // DIVERSIFICATION: Perturbation khi bị kẹt quá lâu
+        if (no_improvement > 0 && no_improvement % perturbation_threshold == 0 
+            && perturbation_count < max_perturbations) {
+            // Tính strength dựa trên kích thước instance
+            int n = (int)vrp.customers.size();
+            int strength = std::max(3, std::min(n / 20, 10));  // 3-10 moves
+            
+            perturbation(current_solution, strength);
+            perturbation_count++;
+            
+            // Clear tabu list để cho phép tìm kiếm mới
+            tabu_list.clear();
+            
+            cout << ">>> Perturbation #" << perturbation_count 
+                 << " at iter " << iter << " (strength=" << strength << ")" << endl;
         }
 
         if (no_improvement >= max_no_improvement&&
@@ -808,4 +818,131 @@ bool TabuSearch::try_repair_solution(Solution& solution, double, double) { // B�
 
     // Trả về kết quả cuối cùng
     return is_feasible_solution(solution, vrp);
+}
+
+// ============ DIVERSIFICATION / PERTURBATION ============
+// Xáo trộn solution khi bị kẹt ở local optima
+void TabuSearch::perturbation(Solution &solution, int strength) {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    
+    int num_routes = (int)solution.routes.size();
+    if (num_routes < 2) return;
+    
+    // Lưu bản sao để có thể phục hồi nếu perturbation quá tệ
+    Solution backup = solution;
+    
+    for (int s = 0; s < strength; ++s) {
+        // Random chọn loại perturbation
+        std::uniform_int_distribution<> type_dist(0, 2);
+        int perturb_type = type_dist(gen);
+        
+        if (perturb_type == 0) {
+            // Type 0: Swap 2 customers giữa 2 routes khác nhau
+            std::uniform_int_distribution<> route_dist(0, num_routes - 1);
+            int r1 = route_dist(gen);
+            int r2 = route_dist(gen);
+            int attempts = 0;
+            while ((r2 == r1 || solution.routes[r1].customer_ids.empty() || 
+                    solution.routes[r2].customer_ids.empty()) && attempts < 10) {
+                r1 = route_dist(gen);
+                r2 = route_dist(gen);
+                attempts++;
+            }
+            if (attempts >= 10) continue;
+            
+            Route& route1 = solution.routes[r1];
+            Route& route2 = solution.routes[r2];
+            
+            std::uniform_int_distribution<> pos1_dist(0, (int)route1.customer_ids.size() - 1);
+            std::uniform_int_distribution<> pos2_dist(0, (int)route2.customer_ids.size() - 1);
+            int pos1 = pos1_dist(gen);
+            int pos2 = pos2_dist(gen);
+            
+            // Swap
+            std::swap(route1.customer_ids[pos1], route2.customer_ids[pos2]);
+        }
+        else if (perturb_type == 1) {
+            // Type 1: Relocate 1 customer sang route khác
+            std::uniform_int_distribution<> route_dist(0, num_routes - 1);
+            int r1 = route_dist(gen);
+            int attempts = 0;
+            while (solution.routes[r1].customer_ids.empty() && attempts < 10) {
+                r1 = route_dist(gen);
+                attempts++;
+            }
+            if (attempts >= 10) continue;
+            
+            int r2 = route_dist(gen);
+            while (r2 == r1) r2 = route_dist(gen);
+            
+            Route& route1 = solution.routes[r1];
+            Route& route2 = solution.routes[r2];
+            
+            std::uniform_int_distribution<> pos1_dist(0, (int)route1.customer_ids.size() - 1);
+            int pos1 = pos1_dist(gen);
+            int customer = route1.customer_ids[pos1];
+            
+            // Relocate: xóa từ r1, thêm vào vị trí tốt nhất trong r2
+            route1.customer_ids.erase(route1.customer_ids.begin() + pos1);
+            
+            // Tìm vị trí tốt nhất trong route2
+            double best_cost = std::numeric_limits<double>::max();
+            int best_pos = 0;
+            for (size_t p = 0; p <= route2.customer_ids.size(); ++p) {
+                route2.customer_ids.insert(route2.customer_ids.begin() + p, customer);
+                double cost = calculate_route_length(route2.customer_ids, vrp);
+                if (cost < best_cost) {
+                    best_cost = cost;
+                    best_pos = p;
+                }
+                route2.customer_ids.erase(route2.customer_ids.begin() + p);
+            }
+            route2.customer_ids.insert(route2.customer_ids.begin() + best_pos, customer);
+        }
+        else {
+            // Type 2: 2-opt trong 1 route random
+            std::uniform_int_distribution<> route_dist(0, num_routes - 1);
+            int r = route_dist(gen);
+            int attempts = 0;
+            while (solution.routes[r].customer_ids.size() < 4 && attempts < 10) {
+                r = route_dist(gen);
+                attempts++;
+            }
+            if (attempts >= 10) continue;
+            
+            Route& route = solution.routes[r];
+            int n = (int)route.customer_ids.size();
+            std::uniform_int_distribution<> i_dist(1, n - 2);
+            std::uniform_int_distribution<> j_dist(2, n - 1);
+            int i = i_dist(gen);
+            int j = j_dist(gen);
+            if (i > j) std::swap(i, j);
+            
+            // Reverse đoạn [i, j]
+            std::reverse(route.customer_ids.begin() + i, route.customer_ids.begin() + j + 1);
+        }
+    }
+    
+    // Cập nhật demand và cost cho tất cả routes
+    for (auto& route : solution.routes) {
+        route.total_demand = calculate_total_demand(route.customer_ids, vrp);
+        route.total_cost = calculate_route_length(route.customer_ids, vrp);
+    }
+    
+    // Xóa các route rỗng
+    solution.routes.erase(
+        std::remove_if(solution.routes.begin(), solution.routes.end(),
+            [](const Route& r) { return r.customer_ids.empty(); }),
+        solution.routes.end()
+    );
+    
+    // Đánh giá lại solution
+    evaluate_solution(solution, vrp, alpha, beta);
+    
+    // Nếu solution sau perturbation tệ hơn quá nhiều, khôi phục backup
+    if (solution.total_cost > backup.total_cost * 2.0) {
+        solution = backup;
+        evaluate_solution(solution, vrp, alpha, beta);
+    }
 }

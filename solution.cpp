@@ -42,21 +42,25 @@ double evaluate_route_with_penalty(Route& route, const VRPInstance& vrp, double 
     total_length += vrp.distance_matrix[prev][0]; // quay về depot
 
     route.total_demand = total_demand;
-    route.total_cost   = total_length;
+    route.total_cost   = total_length;  // Hàm mục tiêu: chỉ travel cost
+
+    // Ràng buộc distance: travel + service time
+    double route_duration = total_length + route.customer_ids.size() * vrp.service_time;
 
     if (USE_PENALTY) {
         // Phiên bản có penalty
         double penalty = 0.0;
         if (total_demand > vrp.capacity) {
-            penalty += alpha * max(0,total_demand - vrp.capacity);
+            penalty += alpha * max(0, total_demand - vrp.capacity);
         }
-        if (total_length > vrp.distance) {
-            penalty += beta * max(0.0,((total_length - vrp.distance)/vrp.distance)*total_length);
+        // Ràng buộc distance dùng route_duration (travel + service)
+        if (route_duration > vrp.distance) {
+            penalty += beta * max(0.0, ((route_duration - vrp.distance) / vrp.distance) * total_length);
         }
         return total_length + penalty;
     } else {
         // Phiên bản không penalty: tuyến không hợp lệ → gán cost = 1e9
-        if (total_demand > vrp.capacity || total_length > vrp.distance) {
+        if (total_demand > vrp.capacity || route_duration > vrp.distance) {
             return 1e9;
         }
         return total_length;
@@ -125,7 +129,7 @@ void print_solution(const Solution& sol, const VRPInstance& vrp) {
         }
         
         total_distance += route_distance;
-        std::cout << "0    Distance: " << route_distance + sol.routes[i].customer_ids.size()*vrp.service_time<< "\n";
+        std::cout << "0    Distance: " << route_distance << "\n";
     }
     std::cout << "Total Cost: " << total_distance << std::endl;
 }
@@ -186,7 +190,7 @@ void write_solution_to_file(const Solution& sol,
 
         total_distance += route_distance;
         fout << "0 | Demand = " << route_demand 
-             << " | Distance = " << route_distance + sol.routes[i].customer_ids.size()*vrp.service_time<< "\n";
+             << " | Distance = " << route_distance << "\n";
     }
 
     fout << "Total Cost: " << total_distance << "\n";

@@ -1,0 +1,549 @@
+
+=============================
+Instance: Vrp-Set-CMT/CMT/CMT14.vrp | Mode: Penalty
+=============================
+!!! New best feasible solution found via repair: 1164.13 !!!
+!!! New best feasible solution found via repair: 1055.62 !!!
+>>> Perturbation #1 at iter 1331 (strength=5)
+>>> Perturbation #2 at iter 1831 (strength=5)
+>>> Perturbation #3 at iter 2331 (strength=5)
+>>> Perturbation #4 at iter 3210 (strength=5)
+>>> Perturbation #5 at iter 3710 (strength=5)
+>>> Perturbation #6 at iter 4210 (strength=5)
+>>> Perturbation #7 at iter 4710 (strength=5)
+>>> Perturbation #8 at iter 5210 (strength=5)
+>>> Perturbation #9 at iter 5710 (strength=5)
+>>> Perturbation #10 at iter 6210 (strength=5)
+>>> Perturbation #11 at iter 6710 (strength=5)
+>>> Perturbation #12 at iter 7210 (strength=5)
+>>> Perturbation #13 at iter 7710 (strength=5)
+>>> Perturbation #14 at iter 8210 (strength=5)
+>>> Perturbation #15 at iter 8710 (strength=5)
+>>> Perturbation #16 at iter 9210 (strength=5)
+>>> Perturbation #17 at iter 9710 (strength=5)
+>>> Perturbation #18 at iter 10210 (strength=5)
+>>> Perturbation #19 at iter 10710 (strength=5)
+>>> Perturbation #20 at iter 11210 (strength=5)
+Run 1 | Cost = 868.485 | Time = 81.2462s
+!!! New best feasible solution found via repair: 1167.03 !!!
+!!! New best feasible solution found via repair: 1146.55 !!!
+!!! New best feasible solution found via repair: 1141.89 !!!
+!!! New best feasible solution found via repair: 1133.52 !!!
+!!! New best feasible solution found via repair: 1129.22 !!!
+!!! New best feasible solution found via repair: 1126.33 !!!
+!!! New best feasible solution found via repair: 1124.29 !!!
+!!! New best feasible solution found via repair: 1121.46 !!!
+!!! New best feasible solution found via repair: 1108.87 !!!
+!!! New best feasible solution found via repair: 1102.17 !!!
+!!! New best feasible solution found via repair: 1096.5 !!!
+!!! New best feasible solution found via repair: 1094.51 !!!
+!!! New best feasible solution found via repair: 1093.11 !!!
+!!! New best feasible solution found via repair: 1091.8 !!!
+!!! New best feasible solution found via repair: 1090.68 !!!
+!!! New best feasible solution found via repair: 1087.01 !!!
+!!! New best feasible solution found via repair: 1085.56 !!!
+!!! New best feasible solution found via repair: 1076.04 !!!
+!!! New best feasible solution found via repair: 1071.17 !!!
+!!! New best feasible solution found via repair: 1069.76 !!!
+!!! New best feasible solution found via repair: 1068.84 !!!
+!!! New best feasible solution found via repair: 1038.26 !!!
+!!! New best feasible solution found via repair: 1031.87 !!!
+!!! New best feasible solution found via repair: 1031.83 !!!
+!!! New best feasible solution found via repair: 1031.14 !!!
+!!! New best feasible solution found via repair: 970.532 !!!
+>>> Perturbation #1 at iter 936 (strength=5)
+>>> Perturbation #2 at iter 1436 (strength=5)
+>>> Perturbation #3 at iter 1936 (strength=5)
+>>> Perturbation #4 at iter 2436 (strength=5)
+>>> Perturbation #5 at iter 2936 (strength=5)
+>>> Perturbation #6 at iter 3436 (strength=5)
+>>> Perturbation #7 at iter 3936 (strength=5)
+>>> Perturbation #8 at iter 4751 (strength=5)
+>>> Perturbation #9 at iter 5251 (strength=5)
+>>> Perturbation #10 at iter 5751 (strength=5)
+>>> Perturbation #11 at iter 6251 (strength=5)
+>>> Perturbation #12 at iter 6751 (strength=5)
+>>> Perturbation #13 at iter 7251 (strength=5)
+>>> Perturbation #14 at iter 7751 (strength=5)
+>>> Perturbation #15 at iter 8251 (strength=5)
+>>> Perturbation #16 at iter 8751 (strength=5)
+>>> Perturbation #17 at iter 9251 (strength=5)
+>>> Perturbation #18 at iter 9751 (strength=5)
+>>> Perturbation #19 at iter 10251 (strength=5)
+>>> Perturbation #20 at iter 10751 (strength=5)
+Run 2 | Cost = 872.564 | Time = 79.6129s
+!!! New best feasible solution found via repair: 1231.81 !!!
+!!! New best feasible solution found via repair: 1202.7 !!!
+!!! New best feasible solution found via repair: 1190.35 !!!
+!!! New best feasible solution found via repair: 1186.67 !!!
+!!! New best feasible solution found via repair: 1183.62 !!!
+!!! New best feasible solution found via repair: 1174.54 !!!
+!!! New best feasible solution found via repair: 1172.51 !!!
+!!! New best feasible solution found via repair: 1134.73 !!!
+!!! New best feasible solution found via repair: 1130.73 !!!
+!!! New best feasible solution found via repair: 1124.23 !!!
+!!! New best feasible solution found via repair: 1120.85 !!!
+!!! New best feasible solution found via repair: 1117.79 !!!
+!!! New best feasible solution found via repair: 1110.67 !!!
+!!! New best feasible solution found via repair: 1077.11 !!!
+!!! New best feasible solution found via repair: 999.428 !!!
+>>> Perturbation #1 at iter 1198 (strength=5)
+>>> Perturbation #2 at iter 1698 (strength=5)
+>>> Perturbation #3 at iter 2198 (strength=5)
+>>> Perturbation #4 at iter 2698 (strength=5)
+>>> Perturbation #5 at iter 3198 (strength=5)
+>>> Perturbation #6 at iter 3698 (strength=5)
+>>> Perturbation #7 at iter 4198 (strength=5)
+>>> Perturbation #8 at iter 4698 (strength=5)
+>>> Perturbation #9 at iter 5198 (strength=5)
+>>> Perturbation #10 at iter 5698 (strength=5)
+>>> Perturbation #11 at iter 6198 (strength=5)
+>>> Perturbation #12 at iter 6698 (strength=5)
+>>> Perturbation #13 at iter 7198 (strength=5)
+>>> Perturbation #14 at iter 7698 (strength=5)
+>>> Perturbation #15 at iter 8198 (strength=5)
+>>> Perturbation #16 at iter 8698 (strength=5)
+>>> Perturbation #17 at iter 9198 (strength=5)
+>>> Perturbation #18 at iter 9698 (strength=5)
+>>> Perturbation #19 at iter 10198 (strength=5)
+>>> Perturbation #20 at iter 10698 (strength=5)
+Run 3 | Cost = 866.365 | Time = 50.171s
+!!! New best feasible solution found via repair: 1190.65 !!!
+!!! New best feasible solution found via repair: 1183.53 !!!
+!!! New best feasible solution found via repair: 1151.04 !!!
+!!! New best feasible solution found via repair: 1147.47 !!!
+!!! New best feasible solution found via repair: 1029.92 !!!
+!!! New best feasible solution found via repair: 1027.84 !!!
+!!! New best feasible solution found via repair: 1024.6 !!!
+!!! New best feasible solution found via repair: 1023.84 !!!
+!!! New best feasible solution found via repair: 1021.37 !!!
+!!! New best feasible solution found via repair: 1018.93 !!!
+!!! New best feasible solution found via repair: 1018.63 !!!
+>>> Perturbation #1 at iter 1481 (strength=5)
+>>> Perturbation #2 at iter 1981 (strength=5)
+>>> Perturbation #3 at iter 2481 (strength=5)
+>>> Perturbation #4 at iter 2981 (strength=5)
+>>> Perturbation #5 at iter 3481 (strength=5)
+>>> Perturbation #6 at iter 3981 (strength=5)
+>>> Perturbation #7 at iter 4749 (strength=5)
+>>> Perturbation #8 at iter 5249 (strength=5)
+>>> Perturbation #9 at iter 5810 (strength=5)
+>>> Perturbation #10 at iter 6310 (strength=5)
+>>> Perturbation #11 at iter 6810 (strength=5)
+>>> Perturbation #12 at iter 7310 (strength=5)
+>>> Perturbation #13 at iter 7810 (strength=5)
+>>> Perturbation #14 at iter 8310 (strength=5)
+>>> Perturbation #15 at iter 8810 (strength=5)
+>>> Perturbation #16 at iter 9310 (strength=5)
+>>> Perturbation #17 at iter 9810 (strength=5)
+>>> Perturbation #18 at iter 10310 (strength=5)
+>>> Perturbation #19 at iter 10810 (strength=5)
+>>> Perturbation #20 at iter 11310 (strength=5)
+Run 4 | Cost = 866.365 | Time = 84.9889s
+!!! New best feasible solution found via repair: 1222.46 !!!
+!!! New best feasible solution found via repair: 1215.32 !!!
+!!! New best feasible solution found via repair: 1211.19 !!!
+!!! New best feasible solution found via repair: 1202.22 !!!
+!!! New best feasible solution found via repair: 1199.79 !!!
+!!! New best feasible solution found via repair: 1192.02 !!!
+!!! New best feasible solution found via repair: 1186.05 !!!
+!!! New best feasible solution found via repair: 1184.53 !!!
+!!! New best feasible solution found via repair: 1150.23 !!!
+!!! New best feasible solution found via repair: 1110.45 !!!
+!!! New best feasible solution found via repair: 1106.76 !!!
+!!! New best feasible solution found via repair: 1093.52 !!!
+!!! New best feasible solution found via repair: 1090.66 !!!
+!!! New best feasible solution found via repair: 1086.94 !!!
+!!! New best feasible solution found via repair: 1082.18 !!!
+!!! New best feasible solution found via repair: 937.473 !!!
+>>> Perturbation #1 at iter 832 (strength=5)
+>>> Perturbation #2 at iter 1649 (strength=5)
+>>> Perturbation #3 at iter 2149 (strength=5)
+>>> Perturbation #4 at iter 2956 (strength=5)
+>>> Perturbation #5 at iter 3456 (strength=5)
+>>> Perturbation #6 at iter 3956 (strength=5)
+>>> Perturbation #7 at iter 4456 (strength=5)
+>>> Perturbation #8 at iter 4956 (strength=5)
+>>> Perturbation #9 at iter 5456 (strength=5)
+>>> Perturbation #10 at iter 5956 (strength=5)
+>>> Perturbation #11 at iter 6456 (strength=5)
+>>> Perturbation #12 at iter 6956 (strength=5)
+>>> Perturbation #13 at iter 7456 (strength=5)
+>>> Perturbation #14 at iter 7956 (strength=5)
+>>> Perturbation #15 at iter 8456 (strength=5)
+>>> Perturbation #16 at iter 8956 (strength=5)
+>>> Perturbation #17 at iter 9456 (strength=5)
+>>> Perturbation #18 at iter 9956 (strength=5)
+>>> Perturbation #19 at iter 10456 (strength=5)
+>>> Perturbation #20 at iter 10956 (strength=5)
+Run 5 | Cost = 866.365 | Time = 49.3591s
+!!! New best feasible solution found via repair: 1329.18 !!!
+!!! New best feasible solution found via repair: 1315.54 !!!
+!!! New best feasible solution found via repair: 1221.73 !!!
+!!! New best feasible solution found via repair: 992.005 !!!
+!!! New best feasible solution found via repair: 991.014 !!!
+!!! New best feasible solution found via repair: 990.172 !!!
+!!! New best feasible solution found via repair: 930.252 !!!
+>>> Perturbation #1 at iter 1144 (strength=5)
+>>> Perturbation #2 at iter 1644 (strength=5)
+>>> Perturbation #3 at iter 2144 (strength=5)
+>>> Perturbation #4 at iter 3052 (strength=5)
+>>> Perturbation #5 at iter 3552 (strength=5)
+>>> Perturbation #6 at iter 4052 (strength=5)
+>>> Perturbation #7 at iter 4552 (strength=5)
+>>> Perturbation #8 at iter 5052 (strength=5)
+>>> Perturbation #9 at iter 5552 (strength=5)
+>>> Perturbation #10 at iter 6530 (strength=5)
+>>> Perturbation #11 at iter 7030 (strength=5)
+>>> Perturbation #12 at iter 7530 (strength=5)
+>>> Perturbation #13 at iter 8030 (strength=5)
+>>> Perturbation #14 at iter 8530 (strength=5)
+>>> Perturbation #15 at iter 9030 (strength=5)
+>>> Perturbation #16 at iter 9530 (strength=5)
+>>> Perturbation #17 at iter 10030 (strength=5)
+>>> Perturbation #18 at iter 10530 (strength=5)
+>>> Perturbation #19 at iter 11030 (strength=5)
+>>> Perturbation #20 at iter 11530 (strength=5)
+Run 6 | Cost = 866.365 | Time = 66.1508s
+!!! New best feasible solution found via repair: 1235.77 !!!
+!!! New best feasible solution found via repair: 1224.2 !!!
+!!! New best feasible solution found via repair: 1110.51 !!!
+!!! New best feasible solution found via repair: 1106.37 !!!
+!!! New best feasible solution found via repair: 1104.18 !!!
+!!! New best feasible solution found via repair: 1096.19 !!!
+!!! New best feasible solution found via repair: 1091.81 !!!
+!!! New best feasible solution found via repair: 1087.86 !!!
+!!! New best feasible solution found via repair: 1083.07 !!!
+!!! New best feasible solution found via repair: 1079.82 !!!
+!!! New best feasible solution found via repair: 1077.84 !!!
+!!! New best feasible solution found via repair: 1076.6 !!!
+!!! New best feasible solution found via repair: 1041.12 !!!
+!!! New best feasible solution found via repair: 1038.26 !!!
+!!! New best feasible solution found via repair: 1000.05 !!!
+!!! New best feasible solution found via repair: 963.523 !!!
+>>> Perturbation #1 at iter 1104 (strength=5)
+>>> Perturbation #2 at iter 1641 (strength=5)
+>>> Perturbation #3 at iter 2141 (strength=5)
+>>> Perturbation #4 at iter 2641 (strength=5)
+>>> Perturbation #5 at iter 3141 (strength=5)
+>>> Perturbation #6 at iter 3641 (strength=5)
+>>> Perturbation #7 at iter 4141 (strength=5)
+>>> Perturbation #8 at iter 4641 (strength=5)
+>>> Perturbation #9 at iter 5141 (strength=5)
+>>> Perturbation #10 at iter 5641 (strength=5)
+>>> Perturbation #11 at iter 6141 (strength=5)
+>>> Perturbation #12 at iter 6641 (strength=5)
+>>> Perturbation #13 at iter 7141 (strength=5)
+>>> Perturbation #14 at iter 7641 (strength=5)
+>>> Perturbation #15 at iter 8141 (strength=5)
+>>> Perturbation #16 at iter 8641 (strength=5)
+>>> Perturbation #17 at iter 9141 (strength=5)
+>>> Perturbation #18 at iter 9641 (strength=5)
+>>> Perturbation #19 at iter 10141 (strength=5)
+>>> Perturbation #20 at iter 10641 (strength=5)
+Run 7 | Cost = 866.365 | Time = 67.7097s
+!!! New best feasible solution found via repair: 1227.28 !!!
+!!! New best feasible solution found via repair: 1227.22 !!!
+!!! New best feasible solution found via repair: 1182.76 !!!
+!!! New best feasible solution found via repair: 1164.14 !!!
+!!! New best feasible solution found via repair: 987.394 !!!
+!!! New best feasible solution found via repair: 985.451 !!!
+!!! New best feasible solution found via repair: 983.056 !!!
+!!! New best feasible solution found via repair: 977.999 !!!
+!!! New best feasible solution found via repair: 975.394 !!!
+!!! New best feasible solution found via repair: 974.693 !!!
+!!! New best feasible solution found via repair: 973.919 !!!
+!!! New best feasible solution found via repair: 972.936 !!!
+>>> Perturbation #1 at iter 833 (strength=5)
+>>> Perturbation #2 at iter 1635 (strength=5)
+>>> Perturbation #3 at iter 2135 (strength=5)
+>>> Perturbation #4 at iter 2707 (strength=5)
+>>> Perturbation #5 at iter 3207 (strength=5)
+>>> Perturbation #6 at iter 3882 (strength=5)
+>>> Perturbation #7 at iter 4382 (strength=5)
+>>> Perturbation #8 at iter 4882 (strength=5)
+>>> Perturbation #9 at iter 5382 (strength=5)
+>>> Perturbation #10 at iter 5882 (strength=5)
+>>> Perturbation #11 at iter 6382 (strength=5)
+>>> Perturbation #12 at iter 6882 (strength=5)
+>>> Perturbation #13 at iter 7382 (strength=5)
+>>> Perturbation #14 at iter 7882 (strength=5)
+>>> Perturbation #15 at iter 8382 (strength=5)
+>>> Perturbation #16 at iter 8882 (strength=5)
+>>> Perturbation #17 at iter 9382 (strength=5)
+>>> Perturbation #18 at iter 9882 (strength=5)
+>>> Perturbation #19 at iter 10382 (strength=5)
+>>> Perturbation #20 at iter 10882 (strength=5)
+Run 8 | Cost = 866.365 | Time = 69.0581s
+!!! New best feasible solution found via repair: 1270.86 !!!
+!!! New best feasible solution found via repair: 1263.28 !!!
+!!! New best feasible solution found via repair: 1157.63 !!!
+!!! New best feasible solution found via repair: 1150.99 !!!
+!!! New best feasible solution found via repair: 1149.4 !!!
+!!! New best feasible solution found via repair: 1144.65 !!!
+!!! New best feasible solution found via repair: 1081.11 !!!
+!!! New best feasible solution found via repair: 1077.01 !!!
+>>> Perturbation #1 at iter 1363 (strength=5)
+>>> Perturbation #2 at iter 1863 (strength=5)
+>>> Perturbation #3 at iter 2363 (strength=5)
+>>> Perturbation #4 at iter 2863 (strength=5)
+>>> Perturbation #5 at iter 3637 (strength=5)
+>>> Perturbation #6 at iter 4391 (strength=5)
+>>> Perturbation #7 at iter 5282 (strength=5)
+>>> Perturbation #8 at iter 5782 (strength=5)
+>>> Perturbation #9 at iter 6282 (strength=5)
+>>> Perturbation #10 at iter 6782 (strength=5)
+>>> Perturbation #11 at iter 7282 (strength=5)
+>>> Perturbation #12 at iter 7782 (strength=5)
+>>> Perturbation #13 at iter 8282 (strength=5)
+>>> Perturbation #14 at iter 8782 (strength=5)
+>>> Perturbation #15 at iter 9282 (strength=5)
+>>> Perturbation #16 at iter 9782 (strength=5)
+>>> Perturbation #17 at iter 10282 (strength=5)
+>>> Perturbation #18 at iter 10782 (strength=5)
+>>> Perturbation #19 at iter 11282 (strength=5)
+>>> Perturbation #20 at iter 11782 (strength=5)
+Run 9 | Cost = 867.3 | Time = 46.7799s
+!!! New best feasible solution found via repair: 1198.24 !!!
+!!! New best feasible solution found via repair: 1170.57 !!!
+!!! New best feasible solution found via repair: 1170.54 !!!
+!!! New best feasible solution found via repair: 1142.02 !!!
+!!! New best feasible solution found via repair: 1023.59 !!!
+!!! New best feasible solution found via repair: 961.127 !!!
+!!! New best feasible solution found via repair: 958.469 !!!
+!!! New best feasible solution found via repair: 958.167 !!!
+>>> Perturbation #1 at iter 1777 (strength=5)
+>>> Perturbation #2 at iter 2277 (strength=5)
+>>> Perturbation #3 at iter 2777 (strength=5)
+>>> Perturbation #4 at iter 3277 (strength=5)
+>>> Perturbation #5 at iter 3777 (strength=5)
+>>> Perturbation #6 at iter 4277 (strength=5)
+>>> Perturbation #7 at iter 4777 (strength=5)
+>>> Perturbation #8 at iter 5277 (strength=5)
+>>> Perturbation #9 at iter 5777 (strength=5)
+>>> Perturbation #10 at iter 6277 (strength=5)
+>>> Perturbation #11 at iter 6777 (strength=5)
+>>> Perturbation #12 at iter 7277 (strength=5)
+>>> Perturbation #13 at iter 7777 (strength=5)
+>>> Perturbation #14 at iter 8277 (strength=5)
+>>> Perturbation #15 at iter 8777 (strength=5)
+>>> Perturbation #16 at iter 9277 (strength=5)
+>>> Perturbation #17 at iter 9777 (strength=5)
+>>> Perturbation #18 at iter 10277 (strength=5)
+>>> Perturbation #19 at iter 10777 (strength=5)
+>>> Perturbation #20 at iter 11277 (strength=5)
+Run 10 | Cost = 866.365 | Time = 62.3777s
+
+=============================
+Instance: Vrp-Set-CMT/CMT/CMT14.vrp | Mode: Hard
+=============================
+>>> Perturbation #1 at iter 499 (strength=5)
+>>> Perturbation #2 at iter 999 (strength=5)
+>>> Perturbation #3 at iter 1499 (strength=5)
+>>> Perturbation #4 at iter 1999 (strength=5)
+>>> Perturbation #5 at iter 2499 (strength=5)
+>>> Perturbation #6 at iter 2999 (strength=5)
+>>> Perturbation #7 at iter 3499 (strength=5)
+>>> Perturbation #8 at iter 3999 (strength=5)
+>>> Perturbation #9 at iter 4499 (strength=5)
+>>> Perturbation #10 at iter 4999 (strength=5)
+>>> Perturbation #11 at iter 5499 (strength=5)
+>>> Perturbation #12 at iter 5999 (strength=5)
+>>> Perturbation #13 at iter 6499 (strength=5)
+>>> Perturbation #14 at iter 6999 (strength=5)
+>>> Perturbation #15 at iter 7499 (strength=5)
+>>> Perturbation #16 at iter 7999 (strength=5)
+>>> Perturbation #17 at iter 8499 (strength=5)
+>>> Perturbation #18 at iter 8999 (strength=5)
+>>> Perturbation #19 at iter 9499 (strength=5)
+>>> Perturbation #20 at iter 9999 (strength=5)
+Run 1 | No feasible solution
+>>> Perturbation #1 at iter 499 (strength=5)
+>>> Perturbation #2 at iter 999 (strength=5)
+>>> Perturbation #3 at iter 1499 (strength=5)
+>>> Perturbation #4 at iter 1999 (strength=5)
+>>> Perturbation #5 at iter 2499 (strength=5)
+>>> Perturbation #6 at iter 2999 (strength=5)
+>>> Perturbation #7 at iter 3499 (strength=5)
+>>> Perturbation #8 at iter 3999 (strength=5)
+>>> Perturbation #9 at iter 4499 (strength=5)
+>>> Perturbation #10 at iter 4999 (strength=5)
+>>> Perturbation #11 at iter 5499 (strength=5)
+>>> Perturbation #12 at iter 5999 (strength=5)
+>>> Perturbation #13 at iter 6499 (strength=5)
+>>> Perturbation #14 at iter 6999 (strength=5)
+>>> Perturbation #15 at iter 7499 (strength=5)
+>>> Perturbation #16 at iter 7999 (strength=5)
+>>> Perturbation #17 at iter 8499 (strength=5)
+>>> Perturbation #18 at iter 8999 (strength=5)
+>>> Perturbation #19 at iter 9499 (strength=5)
+>>> Perturbation #20 at iter 9999 (strength=5)
+Run 2 | No feasible solution
+>>> Perturbation #1 at iter 499 (strength=5)
+>>> Perturbation #2 at iter 999 (strength=5)
+>>> Perturbation #3 at iter 1499 (strength=5)
+>>> Perturbation #4 at iter 1999 (strength=5)
+>>> Perturbation #5 at iter 2499 (strength=5)
+>>> Perturbation #6 at iter 2999 (strength=5)
+>>> Perturbation #7 at iter 3499 (strength=5)
+>>> Perturbation #8 at iter 3999 (strength=5)
+>>> Perturbation #9 at iter 4499 (strength=5)
+>>> Perturbation #10 at iter 4999 (strength=5)
+>>> Perturbation #11 at iter 5499 (strength=5)
+>>> Perturbation #12 at iter 5999 (strength=5)
+>>> Perturbation #13 at iter 6499 (strength=5)
+>>> Perturbation #14 at iter 6999 (strength=5)
+>>> Perturbation #15 at iter 7499 (strength=5)
+>>> Perturbation #16 at iter 7999 (strength=5)
+>>> Perturbation #17 at iter 8499 (strength=5)
+>>> Perturbation #18 at iter 8999 (strength=5)
+>>> Perturbation #19 at iter 9499 (strength=5)
+>>> Perturbation #20 at iter 9999 (strength=5)
+Run 3 | No feasible solution
+>>> Perturbation #1 at iter 499 (strength=5)
+>>> Perturbation #2 at iter 999 (strength=5)
+>>> Perturbation #3 at iter 1499 (strength=5)
+>>> Perturbation #4 at iter 1999 (strength=5)
+>>> Perturbation #5 at iter 2499 (strength=5)
+>>> Perturbation #6 at iter 2999 (strength=5)
+>>> Perturbation #7 at iter 3499 (strength=5)
+>>> Perturbation #8 at iter 3999 (strength=5)
+>>> Perturbation #9 at iter 4499 (strength=5)
+>>> Perturbation #10 at iter 4999 (strength=5)
+>>> Perturbation #11 at iter 5499 (strength=5)
+>>> Perturbation #12 at iter 5999 (strength=5)
+>>> Perturbation #13 at iter 6499 (strength=5)
+>>> Perturbation #14 at iter 6999 (strength=5)
+>>> Perturbation #15 at iter 7499 (strength=5)
+>>> Perturbation #16 at iter 7999 (strength=5)
+>>> Perturbation #17 at iter 8499 (strength=5)
+>>> Perturbation #18 at iter 8999 (strength=5)
+>>> Perturbation #19 at iter 9499 (strength=5)
+>>> Perturbation #20 at iter 9999 (strength=5)
+Run 4 | No feasible solution
+>>> Perturbation #1 at iter 499 (strength=5)
+>>> Perturbation #2 at iter 999 (strength=5)
+>>> Perturbation #3 at iter 1499 (strength=5)
+>>> Perturbation #4 at iter 1999 (strength=5)
+>>> Perturbation #5 at iter 2499 (strength=5)
+>>> Perturbation #6 at iter 2999 (strength=5)
+>>> Perturbation #7 at iter 3499 (strength=5)
+>>> Perturbation #8 at iter 3999 (strength=5)
+>>> Perturbation #9 at iter 4499 (strength=5)
+>>> Perturbation #10 at iter 4999 (strength=5)
+>>> Perturbation #11 at iter 5499 (strength=5)
+>>> Perturbation #12 at iter 5999 (strength=5)
+>>> Perturbation #13 at iter 6499 (strength=5)
+>>> Perturbation #14 at iter 6999 (strength=5)
+>>> Perturbation #15 at iter 7499 (strength=5)
+>>> Perturbation #16 at iter 7999 (strength=5)
+>>> Perturbation #17 at iter 8499 (strength=5)
+>>> Perturbation #18 at iter 8999 (strength=5)
+>>> Perturbation #19 at iter 9499 (strength=5)
+>>> Perturbation #20 at iter 9999 (strength=5)
+Run 5 | No feasible solution
+>>> Perturbation #1 at iter 499 (strength=5)
+>>> Perturbation #2 at iter 999 (strength=5)
+>>> Perturbation #3 at iter 1499 (strength=5)
+>>> Perturbation #4 at iter 1999 (strength=5)
+>>> Perturbation #5 at iter 2499 (strength=5)
+>>> Perturbation #6 at iter 2999 (strength=5)
+>>> Perturbation #7 at iter 3499 (strength=5)
+>>> Perturbation #8 at iter 3999 (strength=5)
+>>> Perturbation #9 at iter 4499 (strength=5)
+>>> Perturbation #10 at iter 4999 (strength=5)
+>>> Perturbation #11 at iter 5499 (strength=5)
+>>> Perturbation #12 at iter 5999 (strength=5)
+>>> Perturbation #13 at iter 6499 (strength=5)
+>>> Perturbation #14 at iter 6999 (strength=5)
+>>> Perturbation #15 at iter 7499 (strength=5)
+>>> Perturbation #16 at iter 7999 (strength=5)
+>>> Perturbation #17 at iter 8499 (strength=5)
+>>> Perturbation #18 at iter 8999 (strength=5)
+>>> Perturbation #19 at iter 9499 (strength=5)
+>>> Perturbation #20 at iter 9999 (strength=5)
+Run 6 | No feasible solution
+>>> Perturbation #1 at iter 499 (strength=5)
+>>> Perturbation #2 at iter 999 (strength=5)
+>>> Perturbation #3 at iter 1499 (strength=5)
+>>> Perturbation #4 at iter 1999 (strength=5)
+>>> Perturbation #5 at iter 2499 (strength=5)
+>>> Perturbation #6 at iter 2999 (strength=5)
+>>> Perturbation #7 at iter 3499 (strength=5)
+>>> Perturbation #8 at iter 3999 (strength=5)
+>>> Perturbation #9 at iter 4499 (strength=5)
+>>> Perturbation #10 at iter 4999 (strength=5)
+>>> Perturbation #11 at iter 5499 (strength=5)
+>>> Perturbation #12 at iter 5999 (strength=5)
+>>> Perturbation #13 at iter 6499 (strength=5)
+>>> Perturbation #14 at iter 6999 (strength=5)
+>>> Perturbation #15 at iter 7499 (strength=5)
+>>> Perturbation #16 at iter 7999 (strength=5)
+>>> Perturbation #17 at iter 8499 (strength=5)
+>>> Perturbation #18 at iter 8999 (strength=5)
+>>> Perturbation #19 at iter 9499 (strength=5)
+>>> Perturbation #20 at iter 9999 (strength=5)
+Run 7 | No feasible solution
+>>> Perturbation #1 at iter 499 (strength=5)
+>>> Perturbation #2 at iter 999 (strength=5)
+>>> Perturbation #3 at iter 1499 (strength=5)
+>>> Perturbation #4 at iter 1999 (strength=5)
+>>> Perturbation #5 at iter 2499 (strength=5)
+>>> Perturbation #6 at iter 2999 (strength=5)
+>>> Perturbation #7 at iter 3499 (strength=5)
+>>> Perturbation #8 at iter 3999 (strength=5)
+>>> Perturbation #9 at iter 4499 (strength=5)
+>>> Perturbation #10 at iter 4999 (strength=5)
+>>> Perturbation #11 at iter 5499 (strength=5)
+>>> Perturbation #12 at iter 5999 (strength=5)
+>>> Perturbation #13 at iter 6499 (strength=5)
+>>> Perturbation #14 at iter 6999 (strength=5)
+>>> Perturbation #15 at iter 7499 (strength=5)
+>>> Perturbation #16 at iter 7999 (strength=5)
+>>> Perturbation #17 at iter 8499 (strength=5)
+>>> Perturbation #18 at iter 8999 (strength=5)
+>>> Perturbation #19 at iter 9499 (strength=5)
+>>> Perturbation #20 at iter 9999 (strength=5)
+Run 8 | No feasible solution
+>>> Perturbation #1 at iter 499 (strength=5)
+>>> Perturbation #2 at iter 999 (strength=5)
+>>> Perturbation #3 at iter 1499 (strength=5)
+>>> Perturbation #4 at iter 1999 (strength=5)
+>>> Perturbation #5 at iter 2499 (strength=5)
+>>> Perturbation #6 at iter 2999 (strength=5)
+>>> Perturbation #7 at iter 3499 (strength=5)
+>>> Perturbation #8 at iter 3999 (strength=5)
+>>> Perturbation #9 at iter 4499 (strength=5)
+>>> Perturbation #10 at iter 4999 (strength=5)
+>>> Perturbation #11 at iter 5499 (strength=5)
+>>> Perturbation #12 at iter 5999 (strength=5)
+>>> Perturbation #13 at iter 6499 (strength=5)
+>>> Perturbation #14 at iter 6999 (strength=5)
+>>> Perturbation #15 at iter 7499 (strength=5)
+>>> Perturbation #16 at iter 7999 (strength=5)
+>>> Perturbation #17 at iter 8499 (strength=5)
+>>> Perturbation #18 at iter 8999 (strength=5)
+>>> Perturbation #19 at iter 9499 (strength=5)
+>>> Perturbation #20 at iter 9999 (strength=5)
+Run 9 | No feasible solution
+>>> Perturbation #1 at iter 499 (strength=5)
+>>> Perturbation #2 at iter 999 (strength=5)
+>>> Perturbation #3 at iter 1499 (strength=5)
+>>> Perturbation #4 at iter 1999 (strength=5)
+>>> Perturbation #5 at iter 2499 (strength=5)
+>>> Perturbation #6 at iter 2999 (strength=5)
+>>> Perturbation #7 at iter 3499 (strength=5)
+>>> Perturbation #8 at iter 3999 (strength=5)
+>>> Perturbation #9 at iter 4499 (strength=5)
+>>> Perturbation #10 at iter 4999 (strength=5)
+>>> Perturbation #11 at iter 5499 (strength=5)
+>>> Perturbation #12 at iter 5999 (strength=5)
+>>> Perturbation #13 at iter 6499 (strength=5)
+>>> Perturbation #14 at iter 6999 (strength=5)
+>>> Perturbation #15 at iter 7499 (strength=5)
+>>> Perturbation #16 at iter 7999 (strength=5)
+>>> Perturbation #17 at iter 8499 (strength=5)
+>>> Perturbation #18 at iter 8999 (strength=5)
+>>> Perturbation #19 at iter 9499 (strength=5)
+>>> Perturbation #20 at iter 9999 (strength=5)
+Run 10 | No feasible solution

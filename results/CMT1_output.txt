@@ -1,0 +1,967 @@
+
+=============================
+Instance: Vrp-Set-CMT/CMT/CMT1.vrp | Mode: Penalty
+=============================
+!!! New best feasible solution found via repair: 635.511 !!!
+!!! New best feasible solution found via repair: 627.992 !!!
+!!! New best feasible solution found via repair: 614.278 !!!
+!!! New best feasible solution found via repair: 587.747 !!!
+!!! New best feasible solution found via repair: 582.973 !!!
+!!! New best feasible solution found via repair: 580.592 !!!
+!!! New best feasible solution found via repair: 552.173 !!!
+!!! New best feasible solution found via repair: 541.855 !!!
+!!! New best feasible solution found via repair: 541.763 !!!
+>>> Perturbation #1 at iter 1024 (strength=3)
+>>> Perturbation #2 at iter 1524 (strength=3)
+>>> Perturbation #3 at iter 2024 (strength=3)
+>>> Perturbation #4 at iter 2524 (strength=3)
+>>> Perturbation #5 at iter 3024 (strength=3)
+>>> Perturbation #6 at iter 3524 (strength=3)
+>>> Perturbation #7 at iter 4024 (strength=3)
+>>> Perturbation #8 at iter 4524 (strength=3)
+>>> Perturbation #9 at iter 5024 (strength=3)
+>>> Perturbation #10 at iter 5524 (strength=3)
+>>> Perturbation #11 at iter 6024 (strength=3)
+>>> Perturbation #12 at iter 6524 (strength=3)
+>>> Perturbation #13 at iter 7024 (strength=3)
+>>> Perturbation #14 at iter 7524 (strength=3)
+>>> Perturbation #15 at iter 8518 (strength=3)
+>>> Perturbation #16 at iter 9018 (strength=3)
+>>> Perturbation #17 at iter 9518 (strength=3)
+>>> Perturbation #18 at iter 10018 (strength=3)
+>>> Perturbation #19 at iter 10518 (strength=3)
+>>> Perturbation #20 at iter 11018 (strength=3)
+Run 1 | Cost = 524.611 | Time = 14.4597s
+!!! New best feasible solution found via repair: 657.496 !!!
+!!! New best feasible solution found via repair: 571.229 !!!
+!!! New best feasible solution found via repair: 570.136 !!!
+!!! New best feasible solution found via repair: 554.659 !!!
+>>> Perturbation #1 at iter 705 (strength=3)
+>>> Perturbation #2 at iter 1415 (strength=3)
+>>> Perturbation #3 at iter 2107 (strength=3)
+>>> Perturbation #4 at iter 2721 (strength=3)
+!!! New best feasible solution found via repair: 527.978 !!!
+>>> Perturbation #5 at iter 3740 (strength=3)
+>>> Perturbation #6 at iter 4240 (strength=3)
+>>> Perturbation #7 at iter 4740 (strength=3)
+>>> Perturbation #8 at iter 5240 (strength=3)
+>>> Perturbation #9 at iter 5740 (strength=3)
+>>> Perturbation #10 at iter 6240 (strength=3)
+>>> Perturbation #11 at iter 6740 (strength=3)
+>>> Perturbation #12 at iter 7363 (strength=3)
+>>> Perturbation #13 at iter 8309 (strength=3)
+>>> Perturbation #14 at iter 8809 (strength=3)
+>>> Perturbation #15 at iter 9309 (strength=3)
+>>> Perturbation #16 at iter 9809 (strength=3)
+>>> Perturbation #17 at iter 10309 (strength=3)
+>>> Perturbation #18 at iter 10809 (strength=3)
+>>> Perturbation #19 at iter 11309 (strength=3)
+>>> Perturbation #20 at iter 11809 (strength=3)
+Run 2 | Cost = 524.611 | Time = 17.177s
+!!! New best feasible solution found via repair: 651.384 !!!
+!!! New best feasible solution found via repair: 636.615 !!!
+!!! New best feasible solution found via repair: 604.408 !!!
+!!! New best feasible solution found via repair: 596.139 !!!
+!!! New best feasible solution found via repair: 534.406 !!!
+!!! New best feasible solution found via repair: 529.777 !!!
+!!! New best feasible solution found via repair: 524.927 !!!
+>>> Perturbation #1 at iter 2017 (strength=3)
+>>> Perturbation #2 at iter 2517 (strength=3)
+>>> Perturbation #3 at iter 3017 (strength=3)
+>>> Perturbation #4 at iter 3517 (strength=3)
+>>> Perturbation #5 at iter 4017 (strength=3)
+>>> Perturbation #6 at iter 4517 (strength=3)
+>>> Perturbation #7 at iter 5017 (strength=3)
+>>> Perturbation #8 at iter 5798 (strength=3)
+>>> Perturbation #9 at iter 6298 (strength=3)
+>>> Perturbation #10 at iter 6798 (strength=3)
+>>> Perturbation #11 at iter 7298 (strength=3)
+>>> Perturbation #12 at iter 7798 (strength=3)
+>>> Perturbation #13 at iter 8298 (strength=3)
+>>> Perturbation #14 at iter 8917 (strength=3)
+>>> Perturbation #15 at iter 9417 (strength=3)
+>>> Perturbation #16 at iter 9917 (strength=3)
+>>> Perturbation #17 at iter 10417 (strength=3)
+>>> Perturbation #18 at iter 10917 (strength=3)
+>>> Perturbation #19 at iter 11417 (strength=3)
+>>> Perturbation #20 at iter 11917 (strength=3)
+Run 3 | Cost = 524.611 | Time = 19.2489s
+!!! New best feasible solution found via repair: 650.662 !!!
+!!! New best feasible solution found via repair: 636.219 !!!
+!!! New best feasible solution found via repair: 623.815 !!!
+!!! New best feasible solution found via repair: 617.072 !!!
+!!! New best feasible solution found via repair: 609.566 !!!
+!!! New best feasible solution found via repair: 572.182 !!!
+!!! New best feasible solution found via repair: 571.745 !!!
+>>> Perturbation #1 at iter 607 (strength=3)
+!!! New best feasible solution found via repair: 525.738 !!!
+!!! New best feasible solution found via repair: 524.629 !!!
+>>> Perturbation #2 at iter 1567 (strength=3)
+>>> Perturbation #3 at iter 2067 (strength=3)
+>>> Perturbation #4 at iter 2567 (strength=3)
+>>> Perturbation #5 at iter 3067 (strength=3)
+>>> Perturbation #6 at iter 3567 (strength=3)
+>>> Perturbation #7 at iter 4067 (strength=3)
+>>> Perturbation #8 at iter 4567 (strength=3)
+>>> Perturbation #9 at iter 5067 (strength=3)
+>>> Perturbation #10 at iter 5567 (strength=3)
+>>> Perturbation #11 at iter 6067 (strength=3)
+>>> Perturbation #12 at iter 6567 (strength=3)
+>>> Perturbation #13 at iter 7067 (strength=3)
+>>> Perturbation #14 at iter 7567 (strength=3)
+>>> Perturbation #15 at iter 8067 (strength=3)
+>>> Perturbation #16 at iter 8567 (strength=3)
+>>> Perturbation #17 at iter 9067 (strength=3)
+>>> Perturbation #18 at iter 9567 (strength=3)
+>>> Perturbation #19 at iter 10067 (strength=3)
+>>> Perturbation #20 at iter 10567 (strength=3)
+Run 4 | Cost = 524.611 | Time = 18.4477s
+!!! New best feasible solution found via repair: 651.384 !!!
+!!! New best feasible solution found via repair: 645.866 !!!
+!!! New best feasible solution found via repair: 574.39 !!!
+!!! New best feasible solution found via repair: 559.85 !!!
+>>> Perturbation #1 at iter 932 (strength=3)
+>>> Perturbation #2 at iter 1432 (strength=3)
+!!! New best feasible solution found via repair: 524.927 !!!
+>>> Perturbation #3 at iter 2725 (strength=3)
+>>> Perturbation #4 at iter 3225 (strength=3)
+>>> Perturbation #5 at iter 3725 (strength=3)
+>>> Perturbation #6 at iter 4225 (strength=3)
+>>> Perturbation #7 at iter 4725 (strength=3)
+>>> Perturbation #8 at iter 5225 (strength=3)
+>>> Perturbation #9 at iter 5771 (strength=3)
+>>> Perturbation #10 at iter 6271 (strength=3)
+>>> Perturbation #11 at iter 6771 (strength=3)
+>>> Perturbation #12 at iter 7271 (strength=3)
+>>> Perturbation #13 at iter 7771 (strength=3)
+>>> Perturbation #14 at iter 8271 (strength=3)
+>>> Perturbation #15 at iter 8771 (strength=3)
+>>> Perturbation #16 at iter 9271 (strength=3)
+>>> Perturbation #17 at iter 9771 (strength=3)
+>>> Perturbation #18 at iter 10271 (strength=3)
+>>> Perturbation #19 at iter 10771 (strength=3)
+>>> Perturbation #20 at iter 11271 (strength=3)
+Run 5 | Cost = 524.611 | Time = 19.2519s
+!!! New best feasible solution found via repair: 649.818 !!!
+!!! New best feasible solution found via repair: 641.366 !!!
+!!! New best feasible solution found via repair: 613.269 !!!
+!!! New best feasible solution found via repair: 562.569 !!!
+!!! New best feasible solution found via repair: 560.503 !!!
+!!! New best feasible solution found via repair: 546.793 !!!
+!!! New best feasible solution found via repair: 544.539 !!!
+!!! New best feasible solution found via repair: 531.964 !!!
+!!! New best feasible solution found via repair: 531.504 !!!
+!!! New best feasible solution found via repair: 529.292 !!!
+!!! New best feasible solution found via repair: 527.978 !!!
+>>> Perturbation #1 at iter 1022 (strength=3)
+>>> Perturbation #2 at iter 1749 (strength=3)
+>>> Perturbation #3 at iter 2249 (strength=3)
+>>> Perturbation #4 at iter 2749 (strength=3)
+>>> Perturbation #5 at iter 3249 (strength=3)
+>>> Perturbation #6 at iter 3749 (strength=3)
+>>> Perturbation #7 at iter 4249 (strength=3)
+>>> Perturbation #8 at iter 4749 (strength=3)
+>>> Perturbation #9 at iter 5249 (strength=3)
+>>> Perturbation #10 at iter 6073 (strength=3)
+>>> Perturbation #11 at iter 6573 (strength=3)
+>>> Perturbation #12 at iter 7073 (strength=3)
+>>> Perturbation #13 at iter 7573 (strength=3)
+>>> Perturbation #14 at iter 8073 (strength=3)
+>>> Perturbation #15 at iter 8573 (strength=3)
+>>> Perturbation #16 at iter 9073 (strength=3)
+>>> Perturbation #17 at iter 9573 (strength=3)
+>>> Perturbation #18 at iter 10073 (strength=3)
+>>> Perturbation #19 at iter 10573 (strength=3)
+>>> Perturbation #20 at iter 11073 (strength=3)
+Run 6 | Cost = 524.611 | Time = 18.8102s
+!!! New best feasible solution found via repair: 643.759 !!!
+!!! New best feasible solution found via repair: 636.219 !!!
+!!! New best feasible solution found via repair: 623.815 !!!
+!!! New best feasible solution found via repair: 603.504 !!!
+>>> Perturbation #1 at iter 517 (strength=3)
+>>> Perturbation #2 at iter 1308 (strength=3)
+>>> Perturbation #3 at iter 1808 (strength=3)
+>>> Perturbation #4 at iter 2308 (strength=3)
+>>> Perturbation #5 at iter 2808 (strength=3)
+>>> Perturbation #6 at iter 3947 (strength=3)
+>>> Perturbation #7 at iter 4447 (strength=3)
+>>> Perturbation #8 at iter 4947 (strength=3)
+>>> Perturbation #9 at iter 5447 (strength=3)
+>>> Perturbation #10 at iter 5947 (strength=3)
+>>> Perturbation #11 at iter 6447 (strength=3)
+>>> Perturbation #12 at iter 7842 (strength=3)
+>>> Perturbation #13 at iter 8342 (strength=3)
+>>> Perturbation #14 at iter 8842 (strength=3)
+>>> Perturbation #15 at iter 9342 (strength=3)
+>>> Perturbation #16 at iter 9842 (strength=3)
+>>> Perturbation #17 at iter 10342 (strength=3)
+>>> Perturbation #18 at iter 10842 (strength=3)
+>>> Perturbation #19 at iter 11342 (strength=3)
+>>> Perturbation #20 at iter 11842 (strength=3)
+Run 7 | Cost = 524.611 | Time = 14.1773s
+!!! New best feasible solution found via repair: 612.449 !!!
+!!! New best feasible solution found via repair: 584.926 !!!
+>>> Perturbation #1 at iter 868 (strength=3)
+>>> Perturbation #2 at iter 1368 (strength=3)
+>>> Perturbation #3 at iter 1906 (strength=3)
+!!! New best feasible solution found via repair: 530.667 !!!
+>>> Perturbation #4 at iter 2821 (strength=3)
+>>> Perturbation #5 at iter 3321 (strength=3)
+>>> Perturbation #6 at iter 3821 (strength=3)
+>>> Perturbation #7 at iter 4321 (strength=3)
+>>> Perturbation #8 at iter 4821 (strength=3)
+>>> Perturbation #9 at iter 5321 (strength=3)
+>>> Perturbation #10 at iter 5821 (strength=3)
+>>> Perturbation #11 at iter 6321 (strength=3)
+>>> Perturbation #12 at iter 6821 (strength=3)
+>>> Perturbation #13 at iter 7321 (strength=3)
+>>> Perturbation #14 at iter 7821 (strength=3)
+>>> Perturbation #15 at iter 8321 (strength=3)
+>>> Perturbation #16 at iter 8821 (strength=3)
+>>> Perturbation #17 at iter 9321 (strength=3)
+>>> Perturbation #18 at iter 9821 (strength=3)
+>>> Perturbation #19 at iter 10321 (strength=3)
+>>> Perturbation #20 at iter 10821 (strength=3)
+Run 8 | Cost = 524.611 | Time = 18.9811s
+!!! New best feasible solution found via repair: 620.951 !!!
+!!! New best feasible solution found via repair: 599.501 !!!
+!!! New best feasible solution found via repair: 597.669 !!!
+!!! New best feasible solution found via repair: 583.476 !!!
+!!! New best feasible solution found via repair: 583.429 !!!
+!!! New best feasible solution found via repair: 567.752 !!!
+!!! New best feasible solution found via repair: 565.685 !!!
+!!! New best feasible solution found via repair: 554.667 !!!
+!!! New best feasible solution found via repair: 552.232 !!!
+!!! New best feasible solution found via repair: 549.094 !!!
+!!! New best feasible solution found via repair: 537.249 !!!
+!!! New best feasible solution found via repair: 534.617 !!!
+!!! New best feasible solution found via repair: 531.998 !!!
+!!! New best feasible solution found via repair: 524.927 !!!
+>>> Perturbation #1 at iter 1224 (strength=3)
+>>> Perturbation #2 at iter 1724 (strength=3)
+>>> Perturbation #3 at iter 2224 (strength=3)
+>>> Perturbation #4 at iter 2724 (strength=3)
+>>> Perturbation #5 at iter 3224 (strength=3)
+>>> Perturbation #6 at iter 3724 (strength=3)
+>>> Perturbation #7 at iter 4224 (strength=3)
+>>> Perturbation #8 at iter 4724 (strength=3)
+>>> Perturbation #9 at iter 5224 (strength=3)
+>>> Perturbation #10 at iter 5724 (strength=3)
+>>> Perturbation #11 at iter 6224 (strength=3)
+>>> Perturbation #12 at iter 6724 (strength=3)
+>>> Perturbation #13 at iter 7224 (strength=3)
+>>> Perturbation #14 at iter 7724 (strength=3)
+>>> Perturbation #15 at iter 8224 (strength=3)
+>>> Perturbation #16 at iter 8724 (strength=3)
+>>> Perturbation #17 at iter 9224 (strength=3)
+>>> Perturbation #18 at iter 9724 (strength=3)
+>>> Perturbation #19 at iter 10224 (strength=3)
+>>> Perturbation #20 at iter 10724 (strength=3)
+Run 9 | Cost = 524.611 | Time = 11.4817s
+!!! New best feasible solution found via repair: 657.496 !!!
+!!! New best feasible solution found via repair: 653.586 !!!
+!!! New best feasible solution found via repair: 618.873 !!!
+!!! New best feasible solution found via repair: 604.722 !!!
+!!! New best feasible solution found via repair: 599.213 !!!
+!!! New best feasible solution found via repair: 591.648 !!!
+!!! New best feasible solution found via repair: 574.23 !!!
+!!! New best feasible solution found via repair: 529.753 !!!
+!!! New best feasible solution found via repair: 529.292 !!!
+!!! New best feasible solution found via repair: 525.949 !!!
+!!! New best feasible solution found via repair: 525.738 !!!
+!!! New best feasible solution found via repair: 524.629 !!!
+!!! New best feasible solution found via repair: 524.611 !!!
+>>> Perturbation #1 at iter 1030 (strength=3)
+>>> Perturbation #2 at iter 1530 (strength=3)
+>>> Perturbation #3 at iter 2030 (strength=3)
+>>> Perturbation #4 at iter 2530 (strength=3)
+>>> Perturbation #5 at iter 3417 (strength=3)
+>>> Perturbation #6 at iter 3917 (strength=3)
+>>> Perturbation #7 at iter 4417 (strength=3)
+>>> Perturbation #8 at iter 4917 (strength=3)
+>>> Perturbation #9 at iter 5417 (strength=3)
+>>> Perturbation #10 at iter 5917 (strength=3)
+>>> Perturbation #11 at iter 6417 (strength=3)
+>>> Perturbation #12 at iter 6917 (strength=3)
+>>> Perturbation #13 at iter 7417 (strength=3)
+>>> Perturbation #14 at iter 7917 (strength=3)
+>>> Perturbation #15 at iter 8417 (strength=3)
+>>> Perturbation #16 at iter 8917 (strength=3)
+>>> Perturbation #17 at iter 9417 (strength=3)
+>>> Perturbation #18 at iter 9917 (strength=3)
+>>> Perturbation #19 at iter 10417 (strength=3)
+>>> Perturbation #20 at iter 10917 (strength=3)
+Run 10 | Cost = 524.611 | Time = 19.1387s
+
+=============================
+Instance: Vrp-Set-CMT/CMT/CMT1.vrp | Mode: Hard
+=============================
+!!! New best feasible solution found via repair: 655.978 !!!
+!!! New best feasible solution found via repair: 644.043 !!!
+!!! New best feasible solution found via repair: 638.872 !!!
+!!! New best feasible solution found via repair: 632.234 !!!
+!!! New best feasible solution found via repair: 625.446 !!!
+!!! New best feasible solution found via repair: 625.289 !!!
+!!! New best feasible solution found via repair: 616.403 !!!
+!!! New best feasible solution found via repair: 610.59 !!!
+!!! New best feasible solution found via repair: 608.711 !!!
+!!! New best feasible solution found via repair: 608.208 !!!
+!!! New best feasible solution found via repair: 602.612 !!!
+!!! New best feasible solution found via repair: 602.28 !!!
+!!! New best feasible solution found via repair: 592.96 !!!
+!!! New best feasible solution found via repair: 591.85 !!!
+!!! New best feasible solution found via repair: 590.803 !!!
+!!! New best feasible solution found via repair: 590.446 !!!
+!!! New best feasible solution found via repair: 584.069 !!!
+!!! New best feasible solution found via repair: 575.32 !!!
+!!! New best feasible solution found via repair: 574.587 !!!
+!!! New best feasible solution found via repair: 574.095 !!!
+!!! New best feasible solution found via repair: 570.825 !!!
+!!! New best feasible solution found via repair: 570.021 !!!
+!!! New best feasible solution found via repair: 569.871 !!!
+!!! New best feasible solution found via repair: 565.782 !!!
+!!! New best feasible solution found via repair: 564.003 !!!
+!!! New best feasible solution found via repair: 559.604 !!!
+!!! New best feasible solution found via repair: 559.112 !!!
+!!! New best feasible solution found via repair: 558.306 !!!
+!!! New best feasible solution found via repair: 558.049 !!!
+!!! New best feasible solution found via repair: 554.591 !!!
+!!! New best feasible solution found via repair: 550.501 !!!
+!!! New best feasible solution found via repair: 548.984 !!!
+!!! New best feasible solution found via repair: 547.083 !!!
+!!! New best feasible solution found via repair: 546.989 !!!
+!!! New best feasible solution found via repair: 546.88 !!!
+>>> Perturbation #1 at iter 1494 (strength=3)
+>>> Perturbation #2 at iter 1994 (strength=3)
+!!! New best feasible solution found via repair: 546.786 !!!
+!!! New best feasible solution found via repair: 546.786 !!!
+>>> Perturbation #3 at iter 3092 (strength=3)
+>>> Perturbation #4 at iter 3592 (strength=3)
+>>> Perturbation #5 at iter 4092 (strength=3)
+>>> Perturbation #6 at iter 4592 (strength=3)
+!!! New best feasible solution found via repair: 543.475 !!!
+>>> Perturbation #7 at iter 5311 (strength=3)
+>>> Perturbation #8 at iter 5811 (strength=3)
+>>> Perturbation #9 at iter 6311 (strength=3)
+>>> Perturbation #10 at iter 6811 (strength=3)
+>>> Perturbation #11 at iter 7311 (strength=3)
+>>> Perturbation #12 at iter 7811 (strength=3)
+>>> Perturbation #13 at iter 8311 (strength=3)
+!!! New best feasible solution found via repair: 542.921 !!!
+!!! New best feasible solution found via repair: 542.056 !!!
+>>> Perturbation #14 at iter 8890 (strength=3)
+!!! New best feasible solution found via repair: 541.596 !!!
+>>> Perturbation #15 at iter 9426 (strength=3)
+>>> Perturbation #16 at iter 9926 (strength=3)
+>>> Perturbation #17 at iter 10426 (strength=3)
+!!! New best feasible solution found via repair: 540.383 !!!
+!!! New best feasible solution found via repair: 539.761 !!!
+!!! New best feasible solution found via repair: 539.407 !!!
+>>> Perturbation #18 at iter 11468 (strength=3)
+!!! New best feasible solution found via repair: 538.216 !!!
+>>> Perturbation #19 at iter 12214 (strength=3)
+>>> Perturbation #20 at iter 12714 (strength=3)
+!!! New best feasible solution found via repair: 537.387 !!!
+!!! New best feasible solution found via repair: 537.387 !!!
+!!! New best feasible solution found via repair: 535.078 !!!
+!!! New best feasible solution found via repair: 534.37 !!!
+!!! New best feasible solution found via repair: 533.338 !!!
+!!! New best feasible solution found via repair: 530.647 !!!
+!!! New best feasible solution found via repair: 529.777 !!!
+!!! New best feasible solution found via repair: 528.255 !!!
+!!! New best feasible solution found via repair: 527.009 !!!
+!!! New best feasible solution found via repair: 526.694 !!!
+!!! New best feasible solution found via repair: 524.611 !!!
+!!! New best feasible solution found via repair: 524.611 !!!
+Run 1 | Cost = 524.611 | Time = 15.6141s
+!!! New best feasible solution found via repair: 649.818 !!!
+!!! New best feasible solution found via repair: 641.729 !!!
+!!! New best feasible solution found via repair: 633.278 !!!
+!!! New best feasible solution found via repair: 623.245 !!!
+!!! New best feasible solution found via repair: 622.768 !!!
+!!! New best feasible solution found via repair: 617.994 !!!
+!!! New best feasible solution found via repair: 609.892 !!!
+!!! New best feasible solution found via repair: 595.846 !!!
+!!! New best feasible solution found via repair: 593.465 !!!
+!!! New best feasible solution found via repair: 592.5 !!!
+!!! New best feasible solution found via repair: 587.114 !!!
+!!! New best feasible solution found via repair: 573.812 !!!
+!!! New best feasible solution found via repair: 573.468 !!!
+!!! New best feasible solution found via repair: 567.632 !!!
+!!! New best feasible solution found via repair: 561.744 !!!
+!!! New best feasible solution found via repair: 559.047 !!!
+!!! New best feasible solution found via repair: 555.563 !!!
+!!! New best feasible solution found via repair: 552.979 !!!
+!!! New best feasible solution found via repair: 552.114 !!!
+!!! New best feasible solution found via repair: 552.049 !!!
+!!! New best feasible solution found via repair: 551.955 !!!
+!!! New best feasible solution found via repair: 550.064 !!!
+!!! New best feasible solution found via repair: 549.97 !!!
+>>> Perturbation #1 at iter 566 (strength=3)
+!!! New best feasible solution found via repair: 546.659 !!!
+>>> Perturbation #2 at iter 1090 (strength=3)
+>>> Perturbation #3 at iter 1590 (strength=3)
+>>> Perturbation #4 at iter 2090 (strength=3)
+>>> Perturbation #5 at iter 2590 (strength=3)
+>>> Perturbation #6 at iter 3090 (strength=3)
+>>> Perturbation #7 at iter 3590 (strength=3)
+>>> Perturbation #8 at iter 4090 (strength=3)
+!!! New best feasible solution found via repair: 543.209 !!!
+!!! New best feasible solution found via repair: 543.114 !!!
+>>> Perturbation #9 at iter 5033 (strength=3)
+>>> Perturbation #10 at iter 5533 (strength=3)
+>>> Perturbation #11 at iter 6033 (strength=3)
+>>> Perturbation #12 at iter 6533 (strength=3)
+>>> Perturbation #13 at iter 7033 (strength=3)
+>>> Perturbation #14 at iter 7533 (strength=3)
+>>> Perturbation #15 at iter 8033 (strength=3)
+>>> Perturbation #16 at iter 8533 (strength=3)
+>>> Perturbation #17 at iter 9033 (strength=3)
+>>> Perturbation #18 at iter 9533 (strength=3)
+>>> Perturbation #19 at iter 10033 (strength=3)
+>>> Perturbation #20 at iter 10533 (strength=3)
+!!! New best feasible solution found via repair: 543.114 !!!
+Run 2 | Cost = 543.114 | Time = 12.7212s
+!!! New best feasible solution found via repair: 667.248 !!!
+!!! New best feasible solution found via repair: 655.312 !!!
+!!! New best feasible solution found via repair: 644.999 !!!
+!!! New best feasible solution found via repair: 639.828 !!!
+!!! New best feasible solution found via repair: 637.153 !!!
+!!! New best feasible solution found via repair: 630.003 !!!
+!!! New best feasible solution found via repair: 621.386 !!!
+!!! New best feasible solution found via repair: 611.291 !!!
+!!! New best feasible solution found via repair: 607.567 !!!
+!!! New best feasible solution found via repair: 602.403 !!!
+!!! New best feasible solution found via repair: 600.022 !!!
+!!! New best feasible solution found via repair: 598.593 !!!
+!!! New best feasible solution found via repair: 593.51 !!!
+!!! New best feasible solution found via repair: 593.054 !!!
+!!! New best feasible solution found via repair: 590.357 !!!
+!!! New best feasible solution found via repair: 588.861 !!!
+!!! New best feasible solution found via repair: 583.375 !!!
+!!! New best feasible solution found via repair: 582.008 !!!
+!!! New best feasible solution found via repair: 581.37 !!!
+!!! New best feasible solution found via repair: 572.695 !!!
+!!! New best feasible solution found via repair: 570.769 !!!
+!!! New best feasible solution found via repair: 569.448 !!!
+!!! New best feasible solution found via repair: 569.332 !!!
+!!! New best feasible solution found via repair: 565.551 !!!
+!!! New best feasible solution found via repair: 563.452 !!!
+!!! New best feasible solution found via repair: 556.426 !!!
+!!! New best feasible solution found via repair: 556.316 !!!
+!!! New best feasible solution found via repair: 556.28 !!!
+!!! New best feasible solution found via repair: 555.393 !!!
+!!! New best feasible solution found via repair: 555.393 !!!
+!!! New best feasible solution found via repair: 553.602 !!!
+!!! New best feasible solution found via repair: 552.736 !!!
+>>> Perturbation #1 at iter 930 (strength=3)
+>>> Perturbation #2 at iter 1430 (strength=3)
+!!! New best feasible solution found via repair: 552.425 !!!
+!!! New best feasible solution found via repair: 552.425 !!!
+!!! New best feasible solution found via repair: 549.97 !!!
+!!! New best feasible solution found via repair: 549.099 !!!
+!!! New best feasible solution found via repair: 548.233 !!!
+!!! New best feasible solution found via repair: 548.146 !!!
+!!! New best feasible solution found via repair: 545.794 !!!
+!!! New best feasible solution found via repair: 544.928 !!!
+>>> Perturbation #3 at iter 2662 (strength=3)
+>>> Perturbation #4 at iter 3162 (strength=3)
+>>> Perturbation #5 at iter 3662 (strength=3)
+>>> Perturbation #6 at iter 4162 (strength=3)
+>>> Perturbation #7 at iter 4662 (strength=3)
+>>> Perturbation #8 at iter 5162 (strength=3)
+!!! New best feasible solution found via repair: 544.497 !!!
+>>> Perturbation #9 at iter 5786 (strength=3)
+>>> Perturbation #10 at iter 6286 (strength=3)
+>>> Perturbation #11 at iter 6786 (strength=3)
+!!! New best feasible solution found via repair: 544.497 !!!
+>>> Perturbation #12 at iter 7409 (strength=3)
+>>> Perturbation #13 at iter 7909 (strength=3)
+>>> Perturbation #14 at iter 8409 (strength=3)
+>>> Perturbation #15 at iter 8909 (strength=3)
+>>> Perturbation #16 at iter 9409 (strength=3)
+>>> Perturbation #17 at iter 9909 (strength=3)
+>>> Perturbation #18 at iter 10409 (strength=3)
+>>> Perturbation #19 at iter 10909 (strength=3)
+>>> Perturbation #20 at iter 11409 (strength=3)
+!!! New best feasible solution found via repair: 543.938 !!!
+!!! New best feasible solution found via repair: 543.072 !!!
+!!! New best feasible solution found via repair: 541.219 !!!
+!!! New best feasible solution found via repair: 536.34 !!!
+!!! New best feasible solution found via repair: 536.13 !!!
+!!! New best feasible solution found via repair: 536.13 !!!
+!!! New best feasible solution found via repair: 535.783 !!!
+!!! New best feasible solution found via repair: 535.417 !!!
+!!! New best feasible solution found via repair: 532.996 !!!
+Run 3 | Cost = 532.996 | Time = 16.7432s
+!!! New best feasible solution found via repair: 657.496 !!!
+!!! New best feasible solution found via repair: 648.658 !!!
+!!! New best feasible solution found via repair: 642.546 !!!
+!!! New best feasible solution found via repair: 639.084 !!!
+!!! New best feasible solution found via repair: 625.037 !!!
+!!! New best feasible solution found via repair: 620.767 !!!
+!!! New best feasible solution found via repair: 610.473 !!!
+!!! New best feasible solution found via repair: 603.179 !!!
+!!! New best feasible solution found via repair: 602.749 !!!
+!!! New best feasible solution found via repair: 602.646 !!!
+!!! New best feasible solution found via repair: 602.551 !!!
+!!! New best feasible solution found via repair: 602.257 !!!
+!!! New best feasible solution found via repair: 596.661 !!!
+!!! New best feasible solution found via repair: 595.219 !!!
+!!! New best feasible solution found via repair: 585.899 !!!
+!!! New best feasible solution found via repair: 585.542 !!!
+!!! New best feasible solution found via repair: 578.536 !!!
+!!! New best feasible solution found via repair: 577.285 !!!
+!!! New best feasible solution found via repair: 575.645 !!!
+!!! New best feasible solution found via repair: 572.953 !!!
+!!! New best feasible solution found via repair: 571.68 !!!
+!!! New best feasible solution found via repair: 571.662 !!!
+!!! New best feasible solution found via repair: 570.416 !!!
+!!! New best feasible solution found via repair: 570.086 !!!
+!!! New best feasible solution found via repair: 559.161 !!!
+!!! New best feasible solution found via repair: 558.831 !!!
+!!! New best feasible solution found via repair: 558.814 !!!
+!!! New best feasible solution found via repair: 554.745 !!!
+!!! New best feasible solution found via repair: 554.651 !!!
+!!! New best feasible solution found via repair: 554.276 !!!
+!!! New best feasible solution found via repair: 554.009 !!!
+!!! New best feasible solution found via repair: 552.579 !!!
+!!! New best feasible solution found via repair: 552.46 !!!
+!!! New best feasible solution found via repair: 552.46 !!!
+!!! New best feasible solution found via repair: 552.333 !!!
+!!! New best feasible solution found via repair: 548.239 !!!
+!!! New best feasible solution found via repair: 548.145 !!!
+!!! New best feasible solution found via repair: 547.349 !!!
+!!! New best feasible solution found via repair: 547.083 !!!
+!!! New best feasible solution found via repair: 546.989 !!!
+!!! New best feasible solution found via repair: 546.989 !!!
+!!! New best feasible solution found via repair: 546.88 !!!
+!!! New best feasible solution found via repair: 546.786 !!!
+>>> Perturbation #1 at iter 1110 (strength=3)
+>>> Perturbation #2 at iter 1610 (strength=3)
+>>> Perturbation #3 at iter 2110 (strength=3)
+>>> Perturbation #4 at iter 2610 (strength=3)
+>>> Perturbation #5 at iter 3110 (strength=3)
+>>> Perturbation #6 at iter 3610 (strength=3)
+>>> Perturbation #7 at iter 4110 (strength=3)
+>>> Perturbation #8 at iter 4610 (strength=3)
+>>> Perturbation #9 at iter 5110 (strength=3)
+>>> Perturbation #10 at iter 5610 (strength=3)
+>>> Perturbation #11 at iter 6110 (strength=3)
+>>> Perturbation #12 at iter 6610 (strength=3)
+>>> Perturbation #13 at iter 7110 (strength=3)
+>>> Perturbation #14 at iter 7610 (strength=3)
+>>> Perturbation #15 at iter 8110 (strength=3)
+>>> Perturbation #16 at iter 8610 (strength=3)
+>>> Perturbation #17 at iter 9110 (strength=3)
+>>> Perturbation #18 at iter 9610 (strength=3)
+>>> Perturbation #19 at iter 10110 (strength=3)
+>>> Perturbation #20 at iter 10610 (strength=3)
+!!! New best feasible solution found via repair: 543.943 !!!
+!!! New best feasible solution found via repair: 543.829 !!!
+!!! New best feasible solution found via repair: 543.717 !!!
+!!! New best feasible solution found via repair: 542.852 !!!
+!!! New best feasible solution found via repair: 542.567 !!!
+!!! New best feasible solution found via repair: 541.409 !!!
+!!! New best feasible solution found via repair: 539.687 !!!
+!!! New best feasible solution found via repair: 538.257 !!!
+!!! New best feasible solution found via repair: 535.736 !!!
+!!! New best feasible solution found via repair: 535.288 !!!
+!!! New best feasible solution found via repair: 534.37 !!!
+!!! New best feasible solution found via repair: 534.37 !!!
+!!! New best feasible solution found via repair: 534.249 !!!
+!!! New best feasible solution found via repair: 533.089 !!!
+!!! New best feasible solution found via repair: 533.003 !!!
+!!! New best feasible solution found via repair: 531.703 !!!
+!!! New best feasible solution found via repair: 530.732 !!!
+!!! New best feasible solution found via repair: 527.505 !!!
+!!! New best feasible solution found via repair: 525.423 !!!
+!!! New best feasible solution found via repair: 524.611 !!!
+Run 4 | Cost = 524.611 | Time = 16.5595s
+!!! New best feasible solution found via repair: 657.027 !!!
+!!! New best feasible solution found via repair: 641.579 !!!
+!!! New best feasible solution found via repair: 634.22 !!!
+!!! New best feasible solution found via repair: 618.803 !!!
+!!! New best feasible solution found via repair: 616.127 !!!
+!!! New best feasible solution found via repair: 603.606 !!!
+!!! New best feasible solution found via repair: 600.991 !!!
+!!! New best feasible solution found via repair: 600.701 !!!
+!!! New best feasible solution found via repair: 600.598 !!!
+!!! New best feasible solution found via repair: 599.818 !!!
+!!! New best feasible solution found via repair: 599.813 !!!
+!!! New best feasible solution found via repair: 597.75 !!!
+!!! New best feasible solution found via repair: 596.97 !!!
+!!! New best feasible solution found via repair: 595.967 !!!
+!!! New best feasible solution found via repair: 593.906 !!!
+!!! New best feasible solution found via repair: 587.465 !!!
+!!! New best feasible solution found via repair: 587.005 !!!
+!!! New best feasible solution found via repair: 581.642 !!!
+!!! New best feasible solution found via repair: 579.891 !!!
+!!! New best feasible solution found via repair: 578.686 !!!
+!!! New best feasible solution found via repair: 571.634 !!!
+!!! New best feasible solution found via repair: 570.062 !!!
+!!! New best feasible solution found via repair: 566.16 !!!
+!!! New best feasible solution found via repair: 564.127 !!!
+!!! New best feasible solution found via repair: 560.313 !!!
+!!! New best feasible solution found via repair: 553.652 !!!
+!!! New best feasible solution found via repair: 553.286 !!!
+!!! New best feasible solution found via repair: 551.283 !!!
+!!! New best feasible solution found via repair: 550.417 !!!
+!!! New best feasible solution found via repair: 548.066 !!!
+>>> Perturbation #1 at iter 1049 (strength=3)
+>>> Perturbation #2 at iter 1549 (strength=3)
+>>> Perturbation #3 at iter 2049 (strength=3)
+>>> Perturbation #4 at iter 2549 (strength=3)
+>>> Perturbation #5 at iter 3049 (strength=3)
+>>> Perturbation #6 at iter 3549 (strength=3)
+>>> Perturbation #7 at iter 4049 (strength=3)
+>>> Perturbation #8 at iter 4549 (strength=3)
+>>> Perturbation #9 at iter 5049 (strength=3)
+!!! New best feasible solution found via repair: 547.911 !!!
+>>> Perturbation #10 at iter 5561 (strength=3)
+>>> Perturbation #11 at iter 6061 (strength=3)
+>>> Perturbation #12 at iter 6561 (strength=3)
+>>> Perturbation #13 at iter 7061 (strength=3)
+!!! New best feasible solution found via repair: 544.698 !!!
+!!! New best feasible solution found via repair: 544.599 !!!
+!!! New best feasible solution found via repair: 544.46 !!!
+>>> Perturbation #14 at iter 8125 (strength=3)
+>>> Perturbation #15 at iter 8625 (strength=3)
+>>> Perturbation #16 at iter 9125 (strength=3)
+>>> Perturbation #17 at iter 9625 (strength=3)
+>>> Perturbation #18 at iter 10125 (strength=3)
+>>> Perturbation #19 at iter 10625 (strength=3)
+>>> Perturbation #20 at iter 11125 (strength=3)
+!!! New best feasible solution found via repair: 543.988 !!!
+!!! New best feasible solution found via repair: 542.531 !!!
+!!! New best feasible solution found via repair: 541.389 !!!
+!!! New best feasible solution found via repair: 539.876 !!!
+!!! New best feasible solution found via repair: 535.417 !!!
+!!! New best feasible solution found via repair: 533.105 !!!
+!!! New best feasible solution found via repair: 532.996 !!!
+Run 5 | Cost = 532.996 | Time = 15.9227s
+!!! New best feasible solution found via repair: 657.027 !!!
+!!! New best feasible solution found via repair: 652.461 !!!
+!!! New best feasible solution found via repair: 650.694 !!!
+!!! New best feasible solution found via repair: 647.21 !!!
+!!! New best feasible solution found via repair: 643.748 !!!
+!!! New best feasible solution found via repair: 642.305 !!!
+!!! New best feasible solution found via repair: 635.414 !!!
+!!! New best feasible solution found via repair: 635.295 !!!
+!!! New best feasible solution found via repair: 635.191 !!!
+!!! New best feasible solution found via repair: 620.17 !!!
+!!! New best feasible solution found via repair: 619.948 !!!
+!!! New best feasible solution found via repair: 618.47 !!!
+!!! New best feasible solution found via repair: 602.664 !!!
+!!! New best feasible solution found via repair: 600.723 !!!
+!!! New best feasible solution found via repair: 596.479 !!!
+!!! New best feasible solution found via repair: 594.057 !!!
+!!! New best feasible solution found via repair: 590.676 !!!
+!!! New best feasible solution found via repair: 585.912 !!!
+!!! New best feasible solution found via repair: 583.53 !!!
+!!! New best feasible solution found via repair: 579.925 !!!
+!!! New best feasible solution found via repair: 579.832 !!!
+!!! New best feasible solution found via repair: 576.614 !!!
+!!! New best feasible solution found via repair: 572.75 !!!
+!!! New best feasible solution found via repair: 572.165 !!!
+!!! New best feasible solution found via repair: 571.515 !!!
+!!! New best feasible solution found via repair: 563.874 !!!
+!!! New best feasible solution found via repair: 559.565 !!!
+!!! New best feasible solution found via repair: 558.7 !!!
+!!! New best feasible solution found via repair: 558.03 !!!
+!!! New best feasible solution found via repair: 554.64 !!!
+!!! New best feasible solution found via repair: 549.003 !!!
+!!! New best feasible solution found via repair: 548.985 !!!
+!!! New best feasible solution found via repair: 546.659 !!!
+>>> Perturbation #1 at iter 623 (strength=3)
+!!! New best feasible solution found via repair: 546.29 !!!
+>>> Perturbation #2 at iter 1577 (strength=3)
+!!! New best feasible solution found via repair: 546.181 !!!
+!!! New best feasible solution found via repair: 546.004 !!!
+!!! New best feasible solution found via repair: 545.549 !!!
+!!! New best feasible solution found via repair: 544.536 !!!
+>>> Perturbation #3 at iter 2547 (strength=3)
+>>> Perturbation #4 at iter 3047 (strength=3)
+>>> Perturbation #5 at iter 3547 (strength=3)
+>>> Perturbation #6 at iter 4047 (strength=3)
+>>> Perturbation #7 at iter 4547 (strength=3)
+>>> Perturbation #8 at iter 5047 (strength=3)
+>>> Perturbation #9 at iter 5547 (strength=3)
+>>> Perturbation #10 at iter 6047 (strength=3)
+>>> Perturbation #11 at iter 6547 (strength=3)
+>>> Perturbation #12 at iter 7047 (strength=3)
+>>> Perturbation #13 at iter 7547 (strength=3)
+>>> Perturbation #14 at iter 8047 (strength=3)
+>>> Perturbation #15 at iter 8547 (strength=3)
+>>> Perturbation #16 at iter 9047 (strength=3)
+>>> Perturbation #17 at iter 9547 (strength=3)
+>>> Perturbation #18 at iter 10047 (strength=3)
+>>> Perturbation #19 at iter 10547 (strength=3)
+>>> Perturbation #20 at iter 11047 (strength=3)
+!!! New best feasible solution found via repair: 543.209 !!!
+!!! New best feasible solution found via repair: 534.51 !!!
+!!! New best feasible solution found via repair: 532.996 !!!
+!!! New best feasible solution found via repair: 532.996 !!!
+Run 6 | Cost = 532.996 | Time = 15.9596s
+!!! New best feasible solution found via repair: 660.593 !!!
+!!! New best feasible solution found via repair: 655.243 !!!
+!!! New best feasible solution found via repair: 637.196 !!!
+!!! New best feasible solution found via repair: 634.337 !!!
+!!! New best feasible solution found via repair: 630.277 !!!
+!!! New best feasible solution found via repair: 625.565 !!!
+!!! New best feasible solution found via repair: 622.89 !!!
+!!! New best feasible solution found via repair: 619.428 !!!
+!!! New best feasible solution found via repair: 615.645 !!!
+!!! New best feasible solution found via repair: 613.474 !!!
+!!! New best feasible solution found via repair: 611.033 !!!
+!!! New best feasible solution found via repair: 608.934 !!!
+!!! New best feasible solution found via repair: 599.614 !!!
+!!! New best feasible solution found via repair: 592.88 !!!
+!!! New best feasible solution found via repair: 584.131 !!!
+!!! New best feasible solution found via repair: 582.118 !!!
+!!! New best feasible solution found via repair: 577.292 !!!
+!!! New best feasible solution found via repair: 565.903 !!!
+!!! New best feasible solution found via repair: 565.455 !!!
+!!! New best feasible solution found via repair: 564.159 !!!
+!!! New best feasible solution found via repair: 560.068 !!!
+!!! New best feasible solution found via repair: 559.305 !!!
+!!! New best feasible solution found via repair: 557.313 !!!
+!!! New best feasible solution found via repair: 556.089 !!!
+!!! New best feasible solution found via repair: 551.957 !!!
+!!! New best feasible solution found via repair: 551.957 !!!
+!!! New best feasible solution found via repair: 550.145 !!!
+!!! New best feasible solution found via repair: 548.795 !!!
+!!! New best feasible solution found via repair: 548.098 !!!
+!!! New best feasible solution found via repair: 547.246 !!!
+!!! New best feasible solution found via repair: 546.989 !!!
+!!! New best feasible solution found via repair: 546.88 !!!
+>>> Perturbation #1 at iter 898 (strength=3)
+!!! New best feasible solution found via repair: 546.705 !!!
+!!! New best feasible solution found via repair: 545.509 !!!
+!!! New best feasible solution found via repair: 545.323 !!!
+!!! New best feasible solution found via repair: 544.458 !!!
+!!! New best feasible solution found via repair: 543.579 !!!
+!!! New best feasible solution found via repair: 542.602 !!!
+!!! New best feasible solution found via repair: 541.078 !!!
+>>> Perturbation #2 at iter 1682 (strength=3)
+>>> Perturbation #3 at iter 2182 (strength=3)
+>>> Perturbation #4 at iter 2682 (strength=3)
+>>> Perturbation #5 at iter 3182 (strength=3)
+>>> Perturbation #6 at iter 3682 (strength=3)
+>>> Perturbation #7 at iter 4182 (strength=3)
+>>> Perturbation #8 at iter 4682 (strength=3)
+>>> Perturbation #9 at iter 5182 (strength=3)
+>>> Perturbation #10 at iter 5682 (strength=3)
+>>> Perturbation #11 at iter 6182 (strength=3)
+>>> Perturbation #12 at iter 6682 (strength=3)
+>>> Perturbation #13 at iter 7182 (strength=3)
+>>> Perturbation #14 at iter 7682 (strength=3)
+>>> Perturbation #15 at iter 8182 (strength=3)
+>>> Perturbation #16 at iter 8682 (strength=3)
+>>> Perturbation #17 at iter 9182 (strength=3)
+>>> Perturbation #18 at iter 9682 (strength=3)
+>>> Perturbation #19 at iter 10182 (strength=3)
+>>> Perturbation #20 at iter 10682 (strength=3)
+!!! New best feasible solution found via repair: 540.688 !!!
+!!! New best feasible solution found via repair: 539.163 !!!
+!!! New best feasible solution found via repair: 538.909 !!!
+!!! New best feasible solution found via repair: 538.909 !!!
+!!! New best feasible solution found via repair: 538.098 !!!
+!!! New best feasible solution found via repair: 537.486 !!!
+!!! New best feasible solution found via repair: 536.056 !!!
+!!! New best feasible solution found via repair: 535.363 !!!
+!!! New best feasible solution found via repair: 534.155 !!!
+!!! New best feasible solution found via repair: 534.155 !!!
+!!! New best feasible solution found via repair: 533.355 !!!
+!!! New best feasible solution found via repair: 533.338 !!!
+!!! New best feasible solution found via repair: 533.039 !!!
+!!! New best feasible solution found via repair: 530.782 !!!
+!!! New best feasible solution found via repair: 530.589 !!!
+!!! New best feasible solution found via repair: 529.777 !!!
+!!! New best feasible solution found via repair: 529.777 !!!
+!!! New best feasible solution found via repair: 528.674 !!!
+!!! New best feasible solution found via repair: 528.522 !!!
+!!! New best feasible solution found via repair: 526.743 !!!
+!!! New best feasible solution found via repair: 525.423 !!!
+!!! New best feasible solution found via repair: 524.629 !!!
+!!! New best feasible solution found via repair: 524.611 !!!
+Run 7 | Cost = 524.611 | Time = 16.2253s
+!!! New best feasible solution found via repair: 651.384 !!!
+!!! New best feasible solution found via repair: 639.065 !!!
+!!! New best feasible solution found via repair: 632.474 !!!
+!!! New best feasible solution found via repair: 627.321 !!!
+!!! New best feasible solution found via repair: 622.647 !!!
+!!! New best feasible solution found via repair: 620.339 !!!
+!!! New best feasible solution found via repair: 615.287 !!!
+!!! New best feasible solution found via repair: 612.632 !!!
+!!! New best feasible solution found via repair: 603.724 !!!
+!!! New best feasible solution found via repair: 600.797 !!!
+!!! New best feasible solution found via repair: 592.395 !!!
+!!! New best feasible solution found via repair: 590.015 !!!
+!!! New best feasible solution found via repair: 587.923 !!!
+!!! New best feasible solution found via repair: 585.926 !!!
+!!! New best feasible solution found via repair: 579.023 !!!
+!!! New best feasible solution found via repair: 576.393 !!!
+!!! New best feasible solution found via repair: 575.789 !!!
+!!! New best feasible solution found via repair: 574.641 !!!
+!!! New best feasible solution found via repair: 573.763 !!!
+!!! New best feasible solution found via repair: 570.529 !!!
+!!! New best feasible solution found via repair: 569.664 !!!
+!!! New best feasible solution found via repair: 566.362 !!!
+!!! New best feasible solution found via repair: 566.242 !!!
+!!! New best feasible solution found via repair: 563.528 !!!
+!!! New best feasible solution found via repair: 557.774 !!!
+!!! New best feasible solution found via repair: 556.908 !!!
+!!! New best feasible solution found via repair: 552.563 !!!
+!!! New best feasible solution found via repair: 552.068 !!!
+!!! New best feasible solution found via repair: 551.091 !!!
+!!! New best feasible solution found via repair: 549.635 !!!
+!!! New best feasible solution found via repair: 548.855 !!!
+!!! New best feasible solution found via repair: 547.99 !!!
+!!! New best feasible solution found via repair: 545.121 !!!
+>>> Perturbation #1 at iter 769 (strength=3)
+>>> Perturbation #2 at iter 1269 (strength=3)
+>>> Perturbation #3 at iter 1769 (strength=3)
+>>> Perturbation #4 at iter 2269 (strength=3)
+>>> Perturbation #5 at iter 2769 (strength=3)
+>>> Perturbation #6 at iter 3269 (strength=3)
+>>> Perturbation #7 at iter 3769 (strength=3)
+!!! New best feasible solution found via repair: 545.119 !!!
+>>> Perturbation #8 at iter 4587 (strength=3)
+>>> Perturbation #9 at iter 5087 (strength=3)
+>>> Perturbation #10 at iter 5587 (strength=3)
+>>> Perturbation #11 at iter 6087 (strength=3)
+>>> Perturbation #12 at iter 6587 (strength=3)
+>>> Perturbation #13 at iter 7087 (strength=3)
+!!! New best feasible solution found via repair: 543.209 !!!
+!!! New best feasible solution found via repair: 543.114 !!!
+>>> Perturbation #14 at iter 7904 (strength=3)
+>>> Perturbation #15 at iter 8404 (strength=3)
+>>> Perturbation #16 at iter 8904 (strength=3)
+>>> Perturbation #17 at iter 9404 (strength=3)
+>>> Perturbation #18 at iter 9904 (strength=3)
+>>> Perturbation #19 at iter 10404 (strength=3)
+>>> Perturbation #20 at iter 10904 (strength=3)
+!!! New best feasible solution found via repair: 542.844 !!!
+!!! New best feasible solution found via repair: 540.456 !!!
+!!! New best feasible solution found via repair: 538.906 !!!
+!!! New best feasible solution found via repair: 538.906 !!!
+!!! New best feasible solution found via repair: 532.996 !!!
+Run 8 | Cost = 532.996 | Time = 15.8276s
+!!! New best feasible solution found via repair: 649.818 !!!
+!!! New best feasible solution found via repair: 643.569 !!!
+!!! New best feasible solution found via repair: 638.416 !!!
+!!! New best feasible solution found via repair: 636.576 !!!
+!!! New best feasible solution found via repair: 628.125 !!!
+!!! New best feasible solution found via repair: 622.759 !!!
+!!! New best feasible solution found via repair: 619.275 !!!
+!!! New best feasible solution found via repair: 616.894 !!!
+!!! New best feasible solution found via repair: 615.318 !!!
+!!! New best feasible solution found via repair: 609.563 !!!
+!!! New best feasible solution found via repair: 608.574 !!!
+!!! New best feasible solution found via repair: 607.708 !!!
+!!! New best feasible solution found via repair: 607.605 !!!
+!!! New best feasible solution found via repair: 607.605 !!!
+!!! New best feasible solution found via repair: 596.476 !!!
+!!! New best feasible solution found via repair: 591.672 !!!
+!!! New best feasible solution found via repair: 581.822 !!!
+!!! New best feasible solution found via repair: 575.939 !!!
+!!! New best feasible solution found via repair: 570.43 !!!
+!!! New best feasible solution found via repair: 569.865 !!!
+!!! New best feasible solution found via repair: 563.555 !!!
+!!! New best feasible solution found via repair: 556.874 !!!
+!!! New best feasible solution found via repair: 554.594 !!!
+!!! New best feasible solution found via repair: 554.29 !!!
+!!! New best feasible solution found via repair: 552.01 !!!
+!!! New best feasible solution found via repair: 551.916 !!!
+!!! New best feasible solution found via repair: 546.659 !!!
+>>> Perturbation #1 at iter 655 (strength=3)
+>>> Perturbation #2 at iter 1155 (strength=3)
+>>> Perturbation #3 at iter 1655 (strength=3)
+>>> Perturbation #4 at iter 2155 (strength=3)
+>>> Perturbation #5 at iter 2655 (strength=3)
+>>> Perturbation #6 at iter 3155 (strength=3)
+>>> Perturbation #7 at iter 3655 (strength=3)
+!!! New best feasible solution found via repair: 545.794 !!!
+!!! New best feasible solution found via repair: 544.928 !!!
+>>> Perturbation #8 at iter 4374 (strength=3)
+!!! New best feasible solution found via repair: 543.685 !!!
+>>> Perturbation #9 at iter 4988 (strength=3)
+>>> Perturbation #10 at iter 5488 (strength=3)
+>>> Perturbation #11 at iter 5988 (strength=3)
+>>> Perturbation #12 at iter 6488 (strength=3)
+>>> Perturbation #13 at iter 6988 (strength=3)
+>>> Perturbation #14 at iter 7488 (strength=3)
+>>> Perturbation #15 at iter 7988 (strength=3)
+>>> Perturbation #16 at iter 8488 (strength=3)
+>>> Perturbation #17 at iter 8988 (strength=3)
+>>> Perturbation #18 at iter 9488 (strength=3)
+>>> Perturbation #19 at iter 9988 (strength=3)
+>>> Perturbation #20 at iter 10488 (strength=3)
+!!! New best feasible solution found via repair: 543.011 !!!
+!!! New best feasible solution found via repair: 540.684 !!!
+!!! New best feasible solution found via repair: 540.427 !!!
+!!! New best feasible solution found via repair: 538.29 !!!
+!!! New best feasible solution found via repair: 537.898 !!!
+!!! New best feasible solution found via repair: 536.62 !!!
+!!! New best feasible solution found via repair: 535.279 !!!
+Run 9 | Cost = 535.279 | Time = 14.9017s
+!!! New best feasible solution found via repair: 655.978 !!!
+!!! New best feasible solution found via repair: 644.043 !!!
+!!! New best feasible solution found via repair: 638.872 !!!
+!!! New best feasible solution found via repair: 632.76 !!!
+!!! New best feasible solution found via repair: 622.992 !!!
+!!! New best feasible solution found via repair: 619.508 !!!
+!!! New best feasible solution found via repair: 611.752 !!!
+!!! New best feasible solution found via repair: 603.831 !!!
+!!! New best feasible solution found via repair: 596.615 !!!
+!!! New best feasible solution found via repair: 587.705 !!!
+!!! New best feasible solution found via repair: 580.85 !!!
+!!! New best feasible solution found via repair: 570.428 !!!
+!!! New best feasible solution found via repair: 569.463 !!!
+!!! New best feasible solution found via repair: 568.66 !!!
+!!! New best feasible solution found via repair: 566.77 !!!
+!!! New best feasible solution found via repair: 561.015 !!!
+!!! New best feasible solution found via repair: 559.414 !!!
+!!! New best feasible solution found via repair: 557.253 !!!
+!!! New best feasible solution found via repair: 555.124 !!!
+!!! New best feasible solution found via repair: 554.014 !!!
+!!! New best feasible solution found via repair: 553.92 !!!
+!!! New best feasible solution found via repair: 548.757 !!!
+!!! New best feasible solution found via repair: 548.663 !!!
+!!! New best feasible solution found via repair: 548.663 !!!
+>>> Perturbation #1 at iter 840 (strength=3)
+>>> Perturbation #2 at iter 1340 (strength=3)
+>>> Perturbation #3 at iter 1840 (strength=3)
+>>> Perturbation #4 at iter 2340 (strength=3)
+>>> Perturbation #5 at iter 2840 (strength=3)
+>>> Perturbation #6 at iter 3340 (strength=3)
+>>> Perturbation #7 at iter 3840 (strength=3)
+>>> Perturbation #8 at iter 4340 (strength=3)
+>>> Perturbation #9 at iter 4840 (strength=3)
+>>> Perturbation #10 at iter 5340 (strength=3)
+!!! New best feasible solution found via repair: 548.066 !!!
+>>> Perturbation #11 at iter 6040 (strength=3)
+>>> Perturbation #12 at iter 6540 (strength=3)
+>>> Perturbation #13 at iter 7040 (strength=3)
+!!! New best feasible solution found via repair: 546.908 !!!
+!!! New best feasible solution found via repair: 544.945 !!!
+!!! New best feasible solution found via repair: 544.46 !!!
+>>> Perturbation #14 at iter 7598 (strength=3)
+>>> Perturbation #15 at iter 8098 (strength=3)
+>>> Perturbation #16 at iter 8598 (strength=3)
+>>> Perturbation #17 at iter 9098 (strength=3)
+>>> Perturbation #18 at iter 9598 (strength=3)
+>>> Perturbation #19 at iter 10098 (strength=3)
+>>> Perturbation #20 at iter 10598 (strength=3)
+!!! New best feasible solution found via repair: 544.204 !!!
+!!! New best feasible solution found via repair: 544.094 !!!
+!!! New best feasible solution found via repair: 541.953 !!!
+!!! New best feasible solution found via repair: 540.08 !!!
+!!! New best feasible solution found via repair: 539.215 !!!
+!!! New best feasible solution found via repair: 535.417 !!!
+!!! New best feasible solution found via repair: 532.996 !!!
+!!! New best feasible solution found via repair: 531.945 !!!
+!!! New best feasible solution found via repair: 531.89 !!!
+!!! New best feasible solution found via repair: 531.025 !!!
+Run 10 | Cost = 531.025 | Time = 17.0563s

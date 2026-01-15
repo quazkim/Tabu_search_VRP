@@ -59,6 +59,9 @@ private:
     double apply_move_2opt_star_with_delta(Solution &solution, const Move &move, bool commit);
     double apply_move_or_opt_with_delta(Solution &solution, const Move &move, bool commit);
     double apply_move_relocate_pair_with_delta(Solution &solution, const Move &move, bool commit);
+    
+    // Diversification - perturbation khi bị kẹt
+    void perturbation(Solution &solution, int strength);
 };
 #endif // TABU_H
 
